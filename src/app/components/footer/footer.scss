@@ -189,10 +189,10 @@
   color: color-mix(in srgb, var(--sand-300) 65%, transparent);
   border-top: 1px solid var(--color-line);
 
-  @include bp.up(md) {
+  @include bp.up(lg) {
     flex-direction: row;
     justify-content: space-between;
-    padding-bottom: var(--space-5);
+    // o espaço extra embaixo evita que os botões flutuantes cubram o texto
   }
 
   p {
@@ -200,7 +200,8 @@
   }
 }
 
-.footer__made {
+.footer__made,
+.footer__credit {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -208,4 +209,8 @@
   app-icon {
     color: var(--gold-700);
   }
+}
+
+.footer__credit a {
+  font-weight: 600;
 }

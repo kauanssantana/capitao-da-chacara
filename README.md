@@ -22,7 +22,7 @@ qualquer hospedagem de site estático (Netlify, Vercel, Hostinger, GitHub Pages�
 
 | O quê | Arquivo |
 | --- | --- |
-| Telefone, WhatsApp, endereço, links, avaliação, ano de fundação | `src/app/data/site.data.ts` → `SITE` |
+| Telefones/WhatsApp, endereço, links, avaliação, ano de fundação, crédito do rodapé | `src/app/data/site.data.ts` → `SITE` |
 | Menu | `src/app/data/site.data.ts` → `NAV_ITEMS` |
 | Serviços (Corte, Barba, Barboterapia) | `src/app/data/site.data.ts` → `SERVICES` |
 | Horários | `src/app/data/site.data.ts` → `OPENING_HOURS` |

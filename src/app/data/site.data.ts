@@ -61,6 +61,12 @@ export const SITE = {
       'https://www.google.com/maps/search/?api=1&query=Barbearia+Capit%C3%A3o+da+Ch%C3%A1cara,+Rua+Alexandre+Dumas,+1498,+S%C3%A3o+Paulo',
   },
 
+  /** Crédito exibido no rodapé */
+  credits: {
+    name: 'Kauan Santana',
+    url: 'https://portfoliokauan.netlify.app',
+  },
+
   rating: {
     value: 4.9,
     /** Exibido como "+188 avaliações" */

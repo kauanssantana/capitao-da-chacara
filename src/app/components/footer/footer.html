@@ -86,5 +86,11 @@
     <p class="footer__made">
       <app-icon name="anchor" /> Ancorada na Chácara Santo Antônio, São Paulo
     </p>
+    <p class="footer__credit">
+      <app-icon name="helm" /> Site desenvolvido por
+      <a class="link-gold" [href]="site.credits.url" target="_blank" rel="noopener">{{
+        site.credits.name
+      }}</a>
+    </p>
   </div>
 </footer>

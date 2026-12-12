@@ -10,6 +10,7 @@ import { Origin } from './components/origin/origin';
 import { Services } from './components/services/services';
 import { Testimonials } from './components/testimonials/testimonials';
 import { WhatsappFloat } from './components/whatsapp-float/whatsapp-float';
+import { BackToTop } from './components/back-to-top/back-to-top';
 import { OPENING_HOURS, SITE } from './data/site.data';
 import { RopeDivider } from './shared/rope-divider/rope-divider';
 
@@ -27,6 +28,7 @@ import { RopeDivider } from './shared/rope-divider/rope-divider';
     LocationSection,
     Footer,
     WhatsappFloat,
+    BackToTop,
     RopeDivider,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,6 +54,7 @@ import { RopeDivider } from './shared/rope-divider/rope-divider';
     </main>
 
     <app-footer />
+    <app-back-to-top />
     <app-whatsapp-float />
   `,
 })
