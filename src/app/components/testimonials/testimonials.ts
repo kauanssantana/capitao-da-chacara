@@ -7,7 +7,7 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import { SITE, TESTIMONIALS } from '../../data/site.data';
+import { ratingCountLabel, SITE, TESTIMONIALS } from '../../data/site.data';
 import { Icon } from '../../shared/icon/icon';
 import { prefersReducedMotion } from '../../shared/gsap-loader';
 import { Reveal } from '../../shared/reveal.directive';
@@ -26,15 +26,12 @@ export class Testimonials {
   protected readonly rating = SITE.rating.value.toLocaleString('pt-BR', {
     minimumFractionDigits: 1,
   });
+  protected readonly ratingCount = ratingCountLabel;
 
   private readonly swiperEl = viewChild.required<ElementRef<HTMLElement>>('swiper');
   private readonly prevEl = viewChild.required<ElementRef<HTMLElement>>('prev');
   private readonly nextEl = viewChild.required<ElementRef<HTMLElement>>('next');
   private readonly paginationEl = viewChild.required<ElementRef<HTMLElement>>('pagination');
-
-  protected stars(n: number): number[] {
-    return Array.from({ length: n }, (_, i) => i);
-  }
 
   constructor() {
     const destroyRef = inject(DestroyRef);

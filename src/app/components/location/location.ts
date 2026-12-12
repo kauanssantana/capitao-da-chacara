@@ -29,6 +29,10 @@ export class LocationSection {
   protected readonly address = fullAddress;
   protected readonly hours = OPENING_HOURS;
   protected readonly whatsapp = whatsappUrl();
+  protected readonly phones = SITE.phones.map((p) => ({
+    ...p,
+    whatsappUrl: whatsappUrl(undefined, p.whatsapp),
+  }));
   protected readonly mapUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(
     SITE.maps.embedUrl,
   );

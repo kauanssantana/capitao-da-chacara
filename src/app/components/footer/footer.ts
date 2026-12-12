@@ -15,6 +15,10 @@ export class Footer {
   protected readonly site = SITE;
   protected readonly nav = NAV_ITEMS;
   protected readonly whatsapp = whatsappUrl();
+  protected readonly phones = SITE.phones.map((p) => ({
+    ...p,
+    whatsappUrl: whatsappUrl(undefined, p.whatsapp),
+  }));
   protected readonly year = new Date().getFullYear();
   protected readonly hours = OPENING_HOURS.map((h) => ({
     label: h.label,

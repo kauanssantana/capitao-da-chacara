@@ -22,19 +22,14 @@ export const SITE = {
 
   bookingUrl: 'https://beacons.ai/capitaodachacara',
 
-  /** Número principal (também é o WhatsApp) */
-  phone: {
-    display: '(11) 97191-1519',
-    href: 'tel:+5511971911519',
-  },
-
-  /** Segundo telefone (divulgado nos posts do Instagram) */
-  phoneAlt: {
-    display: '(11) 91436-0628',
-    href: 'tel:+5511914360628',
-  },
+  /** Telefones — os dois também atendem no WhatsApp (o primeiro é o principal) */
+  phones: [
+    { display: '(11) 97191-1519', tel: 'tel:+5511971911519', whatsapp: '5511971911519' },
+    { display: '(11) 91436-0628', tel: 'tel:+5511914360628', whatsapp: '5511914360628' },
+  ],
 
   whatsapp: {
+    /** Número usado no botão flutuante e nos botões "Chamar no WhatsApp" */
     number: '5511971911519',
     defaultMessage: 'Olá, Capitão! Quero embarcar: gostaria de agendar um horário.',
   },
@@ -68,6 +63,7 @@ export const SITE = {
 
   rating: {
     value: 4.9,
+    /** Exibido como "+188 avaliações" */
     count: 188,
     source: 'Google',
   },
@@ -75,8 +71,14 @@ export const SITE = {
 
 export const fullAddress = `${SITE.address.street} - ${SITE.address.district}, ${SITE.address.city} - ${SITE.address.state}, ${SITE.address.zip}`;
 
-export function whatsappUrl(message: string = SITE.whatsapp.defaultMessage): string {
-  return `https://wa.me/${SITE.whatsapp.number}?text=${encodeURIComponent(message)}`;
+/** Texto da contagem de avaliações, ex.: "+188 avaliações" */
+export const ratingCountLabel = `+${SITE.rating.count} avaliações`;
+
+export function whatsappUrl(
+  message: string = SITE.whatsapp.defaultMessage,
+  number: string = SITE.whatsapp.number,
+): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 // ---------- Menu ----------
@@ -178,7 +180,7 @@ export const HIGHLIGHTS: Highlight[] = [
     value: '4,9',
     countTo: 4.9,
     decimals: 1,
-    title: `${SITE.rating.count} avaliações no Google`,
+    title: `${ratingCountLabel} no Google`,
     text: 'Quem embarca, recomenda. A nota é dada pela própria tripulação.',
   },
   {
@@ -211,31 +213,39 @@ export const ON_BOARD: { label: string; icon: IconName }[] = [
 ];
 
 // ---------- Depoimentos ----------
-// ATENÇÃO: depoimentos FICTÍCIOS de exemplo, só para o layout.
-// Antes de publicar, troque por avaliações reais do Google (com autorização dos clientes).
+// Avaliações reais publicadas no Google (texto original, com pequenos ajustes de digitação).
+// Nome exibido como primeiro nome + inicial do sobrenome.
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: 'Rafael M.',
-    since: 'Tripulante desde 2024',
-    text: 'Cheguei para um corte e saí com uma experiência. Degradê impecável, cerveja gelada e uma resenha boa. Virei tripulação fixa.',
-    rating: 5,
+    name: 'Rodrigo F.',
+    text: 'Tive atendimento do Aldo que, mesmo sendo a primeira vez, entendeu perfeitamente o que eu queria e deu boas dicas para cuidar do meu cabelo. Boa resenha e excelente corte! Recomendo!',
   },
   {
-    name: 'Lucas A.',
-    since: 'Tripulante desde 2023',
-    text: 'A barboterapia é a pausa da minha semana. Toalha quente, massagem, e a barba sai alinhada sem nenhuma falha. Recomendo de olhos fechados.',
-    rating: 5,
+    name: 'Eric V.',
+    text: 'Primeira vez que fui. Local, atendimento e corte excelentes. O profissional Renê soube alinhar cabelo e barba com o rosto. Em suma, ficou perfeito. Sem dúvida retorno.',
   },
   {
-    name: 'Thiago R.',
-    since: 'Tripulante desde 2025',
-    text: 'O que mais me pegou foi o cuidado: entenderam o que eu queria antes de eu terminar de explicar. Horário respeitado e ambiente de primeira.',
-    rating: 5,
+    name: 'Micheli O.',
+    text: 'O espaço é limpo, organizado, tem uma boa música e um clima agradável. O valor cobrado é justo pela qualidade do serviço e estrutura oferecida. Gostei bastante e super indico.',
   },
   {
-    name: 'Bruno S.',
-    since: 'Tripulante desde 2024',
-    text: 'Levo meu filho junto e a gente sai os dois no comando. Partida de sinuca enquanto espera e atendimento nota dez.',
-    rating: 5,
+    name: 'Di D.',
+    text: 'Experiência surreal aqui na região! O trampo do Raphael foi espetacular, fez um trabalho detalhado e com muita atenção! Com certeza minha nova barbearia de confiança!',
+  },
+  {
+    name: 'Anderson V.',
+    text: 'Local que faz você se sentir em casa. Me sinto um amigo do pessoal e não um simples cliente.',
+  },
+  {
+    name: 'Omar S.',
+    text: 'Atendimento ótimo, com hora marcada sem atraso, ambiente limpo, bem iluminado e bem localizado, estacionamento e aquele cafezinho no final.',
+  },
+  {
+    name: 'Anibal S.',
+    text: 'Funcionário Rômulo, super atencioso, excelente serviço: limpeza de pele, corte de barba, corte de cabelo. Super recomendo passar para conhecer o serviço da barbearia. Obrigado pelo atendimento de todos. Irei voltar.',
+  },
+  {
+    name: 'Senna V.',
+    text: 'Sensacional! Cortei com o Fábio, deixou meu corte exatamente como eu queria, trabalho excepcional. Parabéns a todos da barbearia, pessoal muito educado!',
   },
 ];

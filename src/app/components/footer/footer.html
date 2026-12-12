@@ -55,8 +55,11 @@
           ><app-icon name="pin" /> {{ site.address.street }}<br />{{ site.address.district }},
           {{ site.address.city }} - {{ site.address.state }}</span
         >
-        <a [href]="site.phone.href"><app-icon name="whatsapp" /> {{ site.phone.display }}</a>
-        <a [href]="site.phoneAlt.href"><app-icon name="phone" /> {{ site.phoneAlt.display }}</a>
+        @for (p of phones; track p.display) {
+          <a [href]="p.whatsappUrl" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" /> {{ p.display }}
+          </a>
+        }
       </address>
       <dl class="footer__hours">
         @for (h of hours; track h.label) {

@@ -10,7 +10,7 @@
       icon="quote"
     >
       Diário de <em>bordo</em>
-      <p lead>O que a tripulação conta depois de sentar na nossa cadeira.</p>
+      <p lead>Avaliações reais de quem já sentou na nossa cadeira, direto do Google.</p>
     </app-section-title>
 
     <div class="slider" appReveal>
@@ -25,17 +25,11 @@
                   <span><small>De:</small> {{ t.name }}</span>
                 </header>
 
-                <span class="letter__stars" [attr.aria-label]="t.rating + ' de 5 estrelas'">
-                  @for (s of stars(t.rating); track s) {
-                    <app-icon name="star" />
-                  }
-                </span>
-
                 <blockquote class="letter__text">
                   <p>“{{ t.text }}”</p>
                 </blockquote>
 
-                <footer class="letter__since"><app-icon name="anchor" /> {{ t.since }}</footer>
+                <footer class="letter__since"><app-icon name="star" /> Avaliação no Google</footer>
               </article>
             </div>
           }
@@ -54,8 +48,7 @@
     </div>
 
     <p class="testimonials__note" appReveal>
-      <app-icon name="star" /> Nota <strong>{{ rating }}</strong> com
-      {{ site.rating.count }} avaliações no Google.
+      <app-icon name="star" /> Nota <strong>{{ rating }}</strong> com {{ ratingCount }} no Google.
       <a class="link-gold" [href]="site.maps.placeUrl" target="_blank" rel="noopener">Leia todas</a>
     </p>
   </div>

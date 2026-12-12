@@ -65,16 +65,24 @@
         <article class="info__card" appReveal="left" [revealDelay]="200">
           <span class="info__icon"><app-icon name="phone" /></span>
           <div class="info__body">
-            <h3 class="info__title">Telefones</h3>
+            <h3 class="info__title">WhatsApp e telefones</h3>
             <ul class="info__phones">
-              <li>
-                <span class="info__phone-label">WhatsApp</span>
-                <a class="info__phone" [href]="site.phone.href">{{ site.phone.display }}</a>
-              </li>
-              <li>
-                <span class="info__phone-label">Telefone</span>
-                <a class="info__phone" [href]="site.phoneAlt.href">{{ site.phoneAlt.display }}</a>
-              </li>
+              @for (p of phones; track p.display) {
+                <li>
+                  <a
+                    class="info__phone"
+                    [href]="p.whatsappUrl"
+                    target="_blank"
+                    rel="noopener"
+                    [attr.aria-label]="'Chamar ' + p.display + ' no WhatsApp'"
+                  >
+                    <app-icon name="whatsapp" /> {{ p.display }}
+                  </a>
+                  <a class="info__call link-gold" [href]="p.tel">
+                    <app-icon name="phone" /> Ligar
+                  </a>
+                </li>
+              }
             </ul>
             <div class="info__actions">
               <a class="btn btn--gold btn--sm" [href]="whatsapp" target="_blank" rel="noopener">

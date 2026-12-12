@@ -7,7 +7,7 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import { SITE } from '../../data/site.data';
+import { ratingCountLabel, SITE } from '../../data/site.data';
 import { Icon } from '../../shared/icon/icon';
 import { HelmWheel } from '../../shared/illustrations/helm-wheel';
 import { loadGsap, prefersReducedMotion } from '../../shared/gsap-loader';
@@ -22,6 +22,7 @@ import { loadGsap, prefersReducedMotion } from '../../shared/gsap-loader';
 export class Hero {
   protected readonly site = SITE;
   protected readonly stars = [1, 2, 3, 4, 5];
+  protected readonly ratingCount = ratingCountLabel;
   protected readonly rating = SITE.rating.value.toLocaleString('pt-BR', {
     minimumFractionDigits: 1,
   });

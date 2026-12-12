@@ -47,8 +47,7 @@ export interface Highlight {
 }
 
 export interface Testimonial {
+  /** Nome exibido (primeiro nome + inicial) */
   name: string;
-  since: string;
   text: string;
-  rating: number;
 }
