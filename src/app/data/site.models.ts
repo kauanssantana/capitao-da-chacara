@@ -1,0 +1,54 @@
+import type { IconName } from '../shared/icon/icon';
+
+export interface NavItem {
+  label: string;
+  /** Subtítulo náutico exibido no menu do celular */
+  nautical: string;
+  /** id da seção na página (sem #) */
+  target: string;
+}
+
+export interface Service {
+  route: string;
+  name: string;
+  icon: IconName;
+  tagline: string;
+  description: string;
+  features: string[];
+}
+
+export interface OpeningHours {
+  label: string;
+  /** 0 = domingo, 1 = segunda ... 6 = sábado */
+  days: number[];
+  /** Formato HH:mm. Deixe ambos vazios para "Fechado" */
+  open?: string;
+  close?: string;
+}
+
+export interface GalleryItem {
+  label: string;
+  hint?: string;
+  category: 'casa' | 'trabalho';
+  /** Tamanho no grid em telas grandes */
+  size?: 'wide' | 'tall' | 'large';
+  /** Quando houver foto, coloque o caminho aqui (ex.: 'img/galeria/sinuca.webp') */
+  src?: string;
+}
+
+export interface Highlight {
+  icon: IconName;
+  value: string;
+  /** Se definido, o número anima de 0 até ele (o "value" é o texto final) */
+  countTo?: number;
+  decimals?: number;
+  title: string;
+  text: string;
+}
+
+export interface Testimonial {
+  name: string;
+  since: string;
+  text: string;
+  rating: number;
+}

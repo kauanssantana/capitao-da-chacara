@@ -1,0 +1,23 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NAV_ITEMS, OPENING_HOURS, SITE, whatsappUrl } from '../../data/site.data';
+import { Icon } from '../../shared/icon/icon';
+import { Ship } from '../../shared/illustrations/ship';
+import { RopeDivider } from '../../shared/rope-divider/rope-divider';
+
+@Component({
+  selector: 'app-footer',
+  imports: [Icon, Ship, RopeDivider],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './footer.html',
+  styleUrl: './footer.scss',
+})
+export class Footer {
+  protected readonly site = SITE;
+  protected readonly nav = NAV_ITEMS;
+  protected readonly whatsapp = whatsappUrl();
+  protected readonly year = new Date().getFullYear();
+  protected readonly hours = OPENING_HOURS.map((h) => ({
+    label: h.label,
+    value: h.open ? `${h.open} – ${h.close}` : 'Fechado',
+  }));
+}

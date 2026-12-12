@@ -1,0 +1,102 @@
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
+import { Footer } from './components/footer/footer';
+import { Gallery } from './components/gallery/gallery';
+import { Header } from './components/header/header';
+import { Hero } from './components/hero/hero';
+import { Highlights } from './components/highlights/highlights';
+import { LocationSection } from './components/location/location';
+import { Mission } from './components/mission/mission';
+import { Origin } from './components/origin/origin';
+import { Services } from './components/services/services';
+import { Testimonials } from './components/testimonials/testimonials';
+import { WhatsappFloat } from './components/whatsapp-float/whatsapp-float';
+import { OPENING_HOURS, SITE } from './data/site.data';
+import { RopeDivider } from './shared/rope-divider/rope-divider';
+
+@Component({
+  selector: 'app-root',
+  imports: [
+    Header,
+    Hero,
+    Origin,
+    Mission,
+    Services,
+    Gallery,
+    Highlights,
+    Testimonials,
+    LocationSection,
+    Footer,
+    WhatsappFloat,
+    RopeDivider,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <app-header />
+
+    <main id="conteudo">
+      <app-hero />
+      <app-origin />
+      <app-rope-divider ornament="anchor" />
+      <app-mission />
+      <app-rope-divider ornament="helm" />
+      <app-services />
+      <app-rope-divider ornament="compass" />
+      <app-gallery />
+      <app-rope-divider ornament="anchor" />
+      <app-highlights />
+      <app-rope-divider ornament="helm" />
+      <app-testimonials />
+      <app-rope-divider ornament="compass" />
+      <app-location />
+    </main>
+
+    <app-footer />
+    <app-whatsapp-float />
+  `,
+})
+export class App {
+  constructor() {
+    addStructuredData(inject(DOCUMENT));
+  }
+}
+
+/**
+ * Dados estruturados (schema.org) para o Google entender que é uma barbearia,
+ * com endereço, telefone e horários. Gerado a partir de src/app/data/site.data.ts.
+ */
+function addStructuredData(doc: Document): void {
+  if (doc.getElementById('ld-barbershop')) return;
+
+  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BarberShop',
+    name: SITE.name,
+    image: 'img/og-image.jpg',
+    logo: 'img/logo-640.webp',
+    telephone: ['+55 11 97191-1519', '+55 11 91436-0628'],
+    priceRange: '$$',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address.street,
+      addressLocality: SITE.address.city,
+      addressRegion: SITE.address.state,
+      postalCode: SITE.address.zip,
+      addressCountry: 'BR',
+    },
+    openingHoursSpecification: OPENING_HOURS.filter((h) => h.open).map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days.map((d) => dayNames[d]),
+      opens: h.open,
+      closes: h.close,
+    })),
+    sameAs: [SITE.social.instagram, SITE.social.facebook],
+  };
+
+  const script = doc.createElement('script');
+  script.id = 'ld-barbershop';
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(data);
+  doc.head.appendChild(script);
+}

@@ -1,0 +1,111 @@
+<section id="contato" class="section location bg-chart" aria-labelledby="contato-titulo">
+  <div class="container">
+    <app-section-title eyebrow="Porto de chegada" titleId="contato-titulo" icon="pin">
+      Onde <em>ancorar</em>
+      <p lead>No coração da Chácara Santo Antônio. Marque seu horário e venha conhecer a casa.</p>
+    </app-section-title>
+
+    <div class="location__grid">
+      <div class="info">
+        <!-- Endereço -->
+        <article class="info__card" appReveal="left">
+          <span class="info__icon"><app-icon name="pin" /></span>
+          <div>
+            <h3 class="info__title">Endereço</h3>
+            <address class="info__text">
+              {{ site.address.street }}<br />
+              {{ site.address.district }}, {{ site.address.city }} - {{ site.address.state }}<br />
+              CEP {{ site.address.zip }}
+            </address>
+            <a
+              class="info__link link-gold"
+              [href]="site.maps.directionsUrl"
+              target="_blank"
+              rel="noopener"
+            >
+              Traçar rota até aqui <app-icon name="arrow-right" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Horários -->
+        <article class="info__card" appReveal="left" [revealDelay]="100">
+          <span class="info__icon"><app-icon name="clock" /></span>
+          <div class="info__body">
+            <div class="info__head">
+              <h3 class="info__title">Horários</h3>
+              @if (status(); as s) {
+                <span class="status" [class.status--open]="s.open">
+                  <span class="status__dot" aria-hidden="true"></span>{{ s.text }}
+                </span>
+              }
+            </div>
+            <table class="hours">
+              <caption class="visually-hidden">
+                Horário de funcionamento
+              </caption>
+              <tbody>
+                @for (h of hours; track h.label) {
+                  <tr [class.is-today]="isToday(h)" [class.is-closed]="!h.open">
+                    <th scope="row">
+                      {{ h.label }}
+                      @if (isToday(h)) {
+                        <span class="hours__today">hoje</span>
+                      }
+                    </th>
+                    <td>{{ h.open ? h.open + ' – ' + h.close : 'Fechado' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Contato -->
+        <article class="info__card" appReveal="left" [revealDelay]="200">
+          <span class="info__icon"><app-icon name="phone" /></span>
+          <div class="info__body">
+            <h3 class="info__title">Telefones</h3>
+            <ul class="info__phones">
+              <li>
+                <span class="info__phone-label">WhatsApp</span>
+                <a class="info__phone" [href]="site.phone.href">{{ site.phone.display }}</a>
+              </li>
+              <li>
+                <span class="info__phone-label">Telefone</span>
+                <a class="info__phone" [href]="site.phoneAlt.href">{{ site.phoneAlt.display }}</a>
+              </li>
+            </ul>
+            <div class="info__actions">
+              <a class="btn btn--gold btn--sm" [href]="whatsapp" target="_blank" rel="noopener">
+                <app-icon name="whatsapp" /> Chamar no WhatsApp
+              </a>
+              <a
+                class="btn btn--outline btn--sm"
+                [href]="site.bookingUrl"
+                target="_blank"
+                rel="noopener"
+              >
+                <app-icon name="calendar" /> Agendar online
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Mapa -->
+      <div class="map" appReveal="right">
+        <span class="map__corner map__corner--tl" aria-hidden="true"></span>
+        <span class="map__corner map__corner--br" aria-hidden="true"></span>
+        <iframe
+          class="map__frame"
+          [src]="mapUrl"
+          [title]="'Mapa: ' + address"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

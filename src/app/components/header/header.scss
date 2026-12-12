@@ -1,0 +1,305 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: block;
+}
+
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: var(--header-h);
+  transition: height var(--dur) var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background: color-mix(in srgb, var(--navy-950) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-line);
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+}
+
+:host(.is-scrolled) .bar::before,
+:host(.is-open) .bar::before {
+  opacity: 1;
+}
+
+// ---------- Marca ----------
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.brand__logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--gold-500);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.brand:hover .brand__logo {
+  transform: rotate(-12deg);
+}
+
+.brand__name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand__top,
+.brand__sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  color: var(--gold-500);
+}
+
+.brand__main {
+  margin-block: 2px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--sand-50);
+}
+
+// ---------- Navegação desktop ----------
+.nav {
+  display: none;
+
+  @include bp.up(lg) {
+    display: block;
+  }
+}
+
+.nav__list {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  position: relative;
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--sand-300);
+  transition: color var(--dur);
+
+  // âncora em miniatura que "desce" no item ativo
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--gold-500);
+    transform: translate(-50%, 6px) rotate(45deg) scale(0);
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  &:hover,
+  &.is-active {
+    color: var(--gold-300);
+  }
+
+  &.is-active::after {
+    transform: translate(-50%, 0) rotate(45deg) scale(1);
+  }
+}
+
+.bar__cta {
+  display: none;
+
+  @include bp.up(md) {
+    display: inline-flex;
+  }
+}
+
+// ---------- Hambúrguer ----------
+.burger {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: transparent;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  @include bp.up(lg) {
+    display: none;
+  }
+}
+
+.burger__line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--gold-500);
+  border-radius: 2px;
+  transition:
+    transform var(--dur) var(--ease-out),
+    opacity var(--dur);
+
+  &:nth-child(2) {
+    width: 16px;
+    justify-self: end;
+  }
+}
+
+:host(.is-open) .burger__line {
+  &:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  &:nth-child(2) {
+    opacity: 0;
+  }
+  &:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+// ---------- Menu do celular ----------
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + var(--space-6)) var(--gutter) var(--space-6);
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 80% 10%, var(--navy-700), transparent 60%), var(--navy-950);
+  clip-path: circle(0 at calc(100% - 44px) 36px);
+  visibility: hidden;
+  transition:
+    clip-path 650ms var(--ease-out),
+    visibility 0s linear 650ms;
+
+  @include bp.up(lg) {
+    display: none;
+  }
+}
+
+:host(.is-open) .drawer {
+  clip-path: circle(150% at calc(100% - 44px) 36px);
+  visibility: visible;
+  transition:
+    clip-path 750ms var(--ease-out),
+    visibility 0s;
+}
+
+.drawer__rose {
+  position: absolute;
+  right: -30%;
+  bottom: -12%;
+  width: 110vw;
+  max-width: 620px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.drawer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+
+  li {
+    border-bottom: 1px solid var(--color-line);
+    opacity: 0;
+    transform: translateX(-24px);
+    transition:
+      opacity 400ms var(--ease-out),
+      transform 400ms var(--ease-out);
+  }
+}
+
+:host(.is-open) .drawer__list li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(180ms + var(--i) * 60ms);
+}
+
+.drawer__link {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-3);
+  padding-block: var(--space-4);
+  text-decoration: none;
+}
+
+.drawer__num {
+  grid-row: span 2;
+  padding-top: 0.35rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--gold-700);
+}
+
+.drawer__label {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--sand-50);
+}
+
+.drawer__nautical {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--gold-500);
+}
+
+.drawer__footer {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.drawer__social {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    color: var(--gold-500);
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+  }
+}

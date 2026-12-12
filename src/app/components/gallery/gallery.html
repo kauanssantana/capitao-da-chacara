@@ -1,0 +1,56 @@
+<section id="galeria" class="section gallery bg-chart" aria-labelledby="galeria-titulo">
+  <div class="container">
+    <app-section-title eyebrow="Por dentro da Capitão" titleId="galeria-titulo" icon="camera">
+      A casa é sua. <em>Fica à vontade.</em>
+      <p lead>
+        Sinuca, poltronas de couro, espelhos iluminados e uma âncora na coluna. Um porto pensado
+        para você desacelerar.
+      </p>
+    </app-section-title>
+
+    <div class="tabs" role="tablist" aria-label="Galeria" (keydown)="onKey($event)" appReveal>
+      @for (t of tabs; track t.id) {
+        <button
+          type="button"
+          role="tab"
+          class="tabs__btn"
+          [id]="'tab-' + t.id"
+          [class.is-active]="tab() === t.id"
+          [attr.aria-selected]="tab() === t.id"
+          [attr.tabindex]="tab() === t.id ? 0 : -1"
+          aria-controls="galeria-painel"
+          (click)="select(t.id)"
+        >
+          {{ t.label }}
+        </button>
+      }
+      <span class="tabs__ink" [class.is-right]="tab() === 'trabalho'" aria-hidden="true"></span>
+    </div>
+
+    <ul
+      id="galeria-painel"
+      class="grid"
+      role="tabpanel"
+      [attr.aria-labelledby]="'tab-' + tab()"
+      appReveal
+    >
+      @for (item of items(); track item.label; let i = $index) {
+        <li [class]="'grid__item grid__item--' + (item.size ?? 'normal')" [style.--i]="i">
+          <app-photo-placeholder
+            [label]="item.label"
+            [hint]="item.hint"
+            [src]="item.src"
+            ratio=""
+          />
+        </li>
+      }
+    </ul>
+
+    <p class="gallery__more" appReveal>
+      Quer ver mais do dia a dia a bordo?
+      <a class="link-gold" [href]="site.social.instagram" target="_blank" rel="noopener">
+        <app-icon name="instagram" /> Siga {{ site.social.instagramHandle }}
+      </a>
+    </p>
+  </div>
+</section>

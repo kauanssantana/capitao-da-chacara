@@ -1,0 +1,18 @@
+@if (src(); as photo) {
+  <img class="photo" [src]="photo" [alt]="alt()" loading="lazy" decoding="async" />
+} @else {
+  <figure class="ph" role="img" [attr.aria-label]="'Espaço reservado: ' + label()">
+    <span class="ph__corner ph__corner--tl"></span>
+    <span class="ph__corner ph__corner--tr"></span>
+    <span class="ph__corner ph__corner--bl"></span>
+    <span class="ph__corner ph__corner--br"></span>
+
+    <figcaption class="ph__caption">
+      <span class="ph__icon"><app-icon name="camera" /></span>
+      <span class="ph__label">{{ label() }}</span>
+      @if (hint()) {
+        <span class="ph__hint">{{ hint() }}</span>
+      }
+    </figcaption>
+  </figure>
+}

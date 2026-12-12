@@ -1,0 +1,95 @@
+<div class="bar container">
+  <a
+    class="brand"
+    href="#inicio"
+    (click)="closeMenu()"
+    aria-label="Barbearia Capitão da Chácara: voltar ao início"
+  >
+    <img class="brand__logo" src="img/logo-160.webp" alt="" width="52" height="52" />
+    <span class="brand__name">
+      <span class="brand__top">Barbearia</span>
+      <span class="brand__main">Capitão</span>
+      <span class="brand__sub">da Chácara</span>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="Navegação principal">
+    <ul class="nav__list">
+      @for (item of nav; track item.target) {
+        <li>
+          <a
+            class="nav__link"
+            [href]="'#' + item.target"
+            [class.is-active]="active() === item.target"
+            [attr.aria-current]="active() === item.target ? 'true' : null"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <a class="btn btn--gold btn--sm bar__cta" [href]="site.bookingUrl" target="_blank" rel="noopener">
+    <app-icon name="anchor" /> Embarque
+  </a>
+
+  <button
+    type="button"
+    class="burger"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="menu-mobile"
+    [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+    (click)="toggleMenu()"
+  >
+    <span class="burger__line"></span>
+    <span class="burger__line"></span>
+    <span class="burger__line"></span>
+  </button>
+</div>
+
+<!-- Menu do celular -->
+<div
+  id="menu-mobile"
+  class="drawer"
+  [attr.aria-hidden]="!menuOpen()"
+  [attr.inert]="menuOpen() ? null : ''"
+>
+  <app-compass-rose class="drawer__rose" />
+
+  <nav class="drawer__nav" aria-label="Navegação principal (celular)">
+    <ol class="drawer__list">
+      @for (item of nav; track item.target; let i = $index) {
+        <li [style.--i]="i">
+          <a class="drawer__link" [href]="'#' + item.target" (click)="closeMenu()">
+            <span class="drawer__num">0{{ i + 1 }}</span>
+            <span class="drawer__label">{{ item.label }}</span>
+            <span class="drawer__nautical">{{ item.nautical }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+  </nav>
+
+  <div class="drawer__footer">
+    <a
+      class="btn btn--gold btn--block"
+      [href]="site.bookingUrl"
+      target="_blank"
+      rel="noopener"
+      (click)="closeMenu()"
+    >
+      Embarque agora <app-icon name="arrow-right" />
+    </a>
+    <div class="drawer__social">
+      <a [href]="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"
+        ><app-icon name="whatsapp"
+      /></a>
+      <a [href]="site.social.instagram" target="_blank" rel="noopener" aria-label="Instagram"
+        ><app-icon name="instagram"
+      /></a>
+      <a [href]="site.social.facebook" target="_blank" rel="noopener" aria-label="Facebook"
+        ><app-icon name="facebook"
+      /></a>
+    </div>
+  </div>
+</div>

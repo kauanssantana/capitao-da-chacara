@@ -1,0 +1,178 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.testimonials {
+  overflow: hidden;
+}
+
+// Antes do Swiper iniciar, os slides já ficam na largura final (sem "pulo")
+.swiper:not(.swiper-initialized) .swiper-slide {
+  width: 100%;
+  margin-right: 20px;
+
+  @media (min-width: 768px) {
+    width: calc((100% - 24px) / 2);
+    margin-right: 24px;
+  }
+
+  @media (min-width: 1100px) {
+    width: calc((100% - 56px) / 3);
+    margin-right: 28px;
+  }
+}
+
+.swiper {
+  padding: var(--space-2) 2px var(--space-6);
+}
+
+.swiper-slide {
+  display: flex;
+  height: auto;
+}
+
+// ---------- Carta / etiqueta ----------
+.letter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--space-6);
+  color: var(--navy-900);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--sand-500) 35%, transparent),
+      transparent 50%
+    ),
+    var(--sand-100);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.65);
+}
+
+.letter__hole {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 14px;
+  height: 14px;
+  background: var(--leather-900);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px var(--gold-500),
+    inset 0 2px 3px rgb(0 0 0 / 0.5);
+}
+
+.letter__tag {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--navy-900) 30%, transparent);
+
+  small {
+    display: inline-block;
+    min-width: 3.2em;
+    font-size: inherit;
+    color: var(--gold-700);
+  }
+}
+
+.letter__stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: var(--space-3);
+  color: var(--gold-500);
+}
+
+.letter__text {
+  flex: 1;
+  margin: 0;
+
+  p {
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-size: var(--fs-md);
+    line-height: 1.55;
+  }
+}
+
+.letter__since {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+
+// ---------- Controles ----------
+.slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.slider__pagination {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-width: 80px;
+}
+
+.slider__btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 20px;
+  color: var(--gold-500);
+  background: transparent;
+  border: 1.5px solid var(--gold-500);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color var(--dur),
+    color var(--dur),
+    transform var(--dur) var(--ease-out);
+
+  &:hover {
+    color: var(--navy-950);
+    background: var(--gold-500);
+    transform: scale(1.06);
+  }
+}
+
+.testimonials__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: color-mix(in srgb, var(--sand-100) 80%, transparent);
+
+  app-icon {
+    color: var(--gold-500);
+  }
+
+  strong {
+    color: var(--sand-50);
+  }
+}

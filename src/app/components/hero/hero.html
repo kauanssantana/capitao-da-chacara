@@ -1,0 +1,67 @@
+<section #section id="inicio" class="hero bg-chart" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <!-- Leme com o Capitão do logo no miolo -->
+  <div class="hero__emblem" aria-hidden="true">
+    <div #wheel class="hero__wheel">
+      <app-helm-wheel class="hero__wheel-svg" [hub]="56" />
+    </div>
+    <div class="hero__portrait"></div>
+  </div>
+
+  <div #content class="container hero__content">
+    <p class="eyebrow hero__eyebrow anim" style="--d: 150ms">
+      <app-icon name="anchor" /> Atenção, tripulação
+    </p>
+
+    <h1 id="hero-title" class="hero__title">
+      <span class="hero__line anim" style="--d: 300ms">A experiência </span>
+      <span class="hero__line anim" style="--d: 450ms">do <em>Capitão</em></span>
+    </h1>
+
+    <p class="hero__sub anim" style="--d: 650ms">
+      Mais que um corte, um ritual para quem assume o comando.
+    </p>
+
+    <div class="hero__ctas anim" style="--d: 800ms">
+      <a class="btn btn--gold" [href]="site.bookingUrl" target="_blank" rel="noopener">
+        Embarque agora <app-icon name="arrow-right" />
+      </a>
+      <a class="btn btn--outline" href="#a-casa">Conheça a casa</a>
+    </div>
+
+    <div class="hero__meta anim" style="--d: 950ms">
+      <a class="hero__rating" href="#diferenciais">
+        <span class="hero__stars" aria-hidden="true">
+          @for (s of stars; track s) {
+            <app-icon name="star" />
+          }
+        </span>
+        <span>
+          <strong>{{ rating }}</strong> · {{ site.rating.count }} avaliações no
+          {{ site.rating.source }}
+        </span>
+      </a>
+      <span class="hero__coords" aria-hidden="true">
+        <app-icon name="compass" /> {{ site.coordinates }}
+      </span>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#a-casa" aria-label="Rolar para a próxima seção">
+    <span>Role para embarcar</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+
+  <!-- Mar -->
+  <svg class="hero__sea" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      class="wave wave--1"
+      d="M0 60 Q90 30 180 60 T360 60 T540 60 T720 60 T900 60 T1080 60 T1260 60 T1440 60 T1620 60 T1800 60 T1980 60 T2160 60 V120 H0Z"
+    />
+    <path
+      class="wave wave--2"
+      d="M0 80 Q120 50 240 80 T480 80 T720 80 T960 80 T1200 80 T1440 80 T1680 80 T1920 80 T2160 80 V120 H0Z"
+    />
+  </svg>
+</section>

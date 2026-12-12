@@ -1,0 +1,87 @@
+<app-rope-divider ornament="anchor" />
+
+<footer class="footer">
+  <app-ship class="footer__ship" />
+
+  <div class="container footer__grid">
+    <!-- Marca -->
+    <div class="footer__brand">
+      <img
+        src="img/logo-320.webp"
+        alt="Barbearia Capitão da Chácara"
+        width="120"
+        height="120"
+        loading="lazy"
+      />
+      <p class="footer__motto">
+        Seu visual não pode ficar à deriva. <em>Assuma o comando do seu estilo.</em>
+      </p>
+      <ul class="footer__social" aria-label="Redes sociais">
+        <li>
+          <a [href]="site.social.instagram" target="_blank" rel="noopener" aria-label="Instagram">
+            <app-icon name="instagram" />
+          </a>
+        </li>
+        <li>
+          <a [href]="site.social.facebook" target="_blank" rel="noopener" aria-label="Facebook">
+            <app-icon name="facebook" />
+          </a>
+        </li>
+        <li>
+          <a [href]="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <app-icon name="whatsapp" />
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Navegação -->
+    <nav class="footer__col" aria-label="Rodapé">
+      <h2 class="footer__title">Navegação</h2>
+      <ul class="footer__links">
+        @for (item of nav; track item.target) {
+          <li>
+            <a [href]="'#' + item.target">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Porto -->
+    <div class="footer__col">
+      <h2 class="footer__title">Porto</h2>
+      <address class="footer__address">
+        <span
+          ><app-icon name="pin" /> {{ site.address.street }}<br />{{ site.address.district }},
+          {{ site.address.city }} - {{ site.address.state }}</span
+        >
+        <a [href]="site.phone.href"><app-icon name="whatsapp" /> {{ site.phone.display }}</a>
+        <a [href]="site.phoneAlt.href"><app-icon name="phone" /> {{ site.phoneAlt.display }}</a>
+      </address>
+      <dl class="footer__hours">
+        @for (h of hours; track h.label) {
+          <div>
+            <dt>{{ h.label }}</dt>
+            <dd>{{ h.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+
+    <!-- Chamada -->
+    <div class="footer__col footer__cta">
+      <h2 class="footer__title">Pronto para embarcar?</h2>
+      <p>Toda tripulação precisa de um Capitão. Garanta a sua cadeira.</p>
+      <a class="btn btn--gold" [href]="site.bookingUrl" target="_blank" rel="noopener">
+        Embarque agora <app-icon name="arrow-right" />
+      </a>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {{ year }} {{ site.name }}. Todos os direitos reservados.</p>
+    <p class="footer__made">
+      <app-icon name="anchor" /> Ancorada na Chácara Santo Antônio, São Paulo
+    </p>
+  </div>
+</footer>

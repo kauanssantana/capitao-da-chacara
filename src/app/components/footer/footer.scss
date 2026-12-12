@@ -1,0 +1,211 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.footer {
+  position: relative;
+  padding-top: var(--space-9);
+  overflow: hidden;
+  background: var(--navy-950);
+  isolation: isolate;
+}
+
+.footer__ship {
+  position: absolute;
+  right: -60px;
+  bottom: 40px;
+  z-index: -1;
+  width: min(520px, 90vw);
+  opacity: 0.07;
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-7);
+
+  @include bp.up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp.up(lg) {
+    grid-template-columns: 1.3fr 0.8fr 1.1fr 1.1fr;
+    gap: var(--space-6);
+  }
+}
+
+// ---------- Marca ----------
+.footer__brand {
+  img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 2px var(--gold-500),
+      0 0 0 6px var(--navy-950),
+      0 0 0 7px var(--color-line);
+  }
+}
+
+.footer__motto {
+  max-width: 32ch;
+  margin-top: var(--space-5);
+  color: var(--color-text-muted);
+
+  em {
+    font-family: var(--font-quote);
+    color: var(--gold-300);
+  }
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+    color: var(--gold-500);
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    transition:
+      color var(--dur),
+      background-color var(--dur),
+      border-color var(--dur),
+      transform var(--dur) var(--ease-out);
+
+    &:hover {
+      color: var(--navy-950);
+      background: var(--gold-500);
+      border-color: var(--gold-500);
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// ---------- Colunas ----------
+.footer__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-wider);
+  color: var(--gold-500);
+}
+
+.footer__links {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    color: var(--sand-300);
+    transition:
+      color var(--dur),
+      padding-left var(--dur) var(--ease-out);
+
+    &:hover {
+      padding-left: 6px;
+      color: var(--gold-300);
+    }
+  }
+}
+
+.footer__address {
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  font-style: normal;
+  color: var(--sand-300);
+
+  span,
+  a {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      color: var(--gold-300);
+    }
+  }
+
+  app-icon {
+    margin-top: 0.3em;
+    color: var(--gold-500);
+  }
+}
+
+.footer__hours {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-5) 0 0;
+  font-size: var(--fs-sm);
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-1);
+    border-bottom: 1px dashed var(--color-line);
+  }
+
+  dt {
+    color: var(--sand-300);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--sand-100);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.footer__cta p {
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+// ---------- Rodapé final ----------
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  padding-block: var(--space-5) calc(var(--space-5) + 70px);
+  font-size: var(--fs-xs);
+  color: color-mix(in srgb, var(--sand-300) 65%, transparent);
+  border-top: 1px solid var(--color-line);
+
+  @include bp.up(md) {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-bottom: var(--space-5);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.footer__made {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  app-icon {
+    color: var(--gold-700);
+  }
+}

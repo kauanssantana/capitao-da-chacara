@@ -1,0 +1,46 @@
+<section id="servicos" class="section services" aria-labelledby="servicos-titulo">
+  <div class="container">
+    <app-section-title eyebrow="Rotas de bordo" titleId="servicos-titulo" icon="route">
+      Nossos <em>serviços</em>
+      <p lead>Três rotas, um mesmo destino: você saindo daqui no comando do próprio estilo.</p>
+    </app-section-title>
+
+    <ul class="services__grid">
+      @for (s of services; track s.name; let i = $index) {
+        <li class="services__item" appReveal [revealDelay]="i * 140">
+          <article class="card">
+            <span class="card__corner card__corner--tl" aria-hidden="true"></span>
+            <span class="card__corner card__corner--br" aria-hidden="true"></span>
+
+            <div class="card__head">
+              <span class="card__medal"><app-icon [name]="s.icon" /></span>
+              <span class="card__route">{{ s.route }}</span>
+            </div>
+
+            <h3 class="card__name">{{ s.name }}</h3>
+            <p class="card__tagline">{{ s.tagline }}</p>
+            <p class="card__desc">{{ s.description }}</p>
+
+            <ul class="card__features">
+              @for (f of s.features; track f) {
+                <li><app-icon name="anchor" /> {{ f }}</li>
+              }
+            </ul>
+
+            <a class="card__cta" [href]="bookingUrl" target="_blank" rel="noopener">
+              Embarcar nesta rota <app-icon name="arrow-right" />
+              <span class="visually-hidden">: {{ s.name }}</span>
+            </a>
+          </article>
+        </li>
+      }
+    </ul>
+
+    <div class="services__cta" appReveal>
+      <p>Escolha a rota, marque o horário e a cadeira estará pronta.</p>
+      <a class="btn btn--gold" [href]="bookingUrl" target="_blank" rel="noopener">
+        <app-icon name="calendar" /> Agendar meu horário
+      </a>
+    </div>
+  </div>
+</section>

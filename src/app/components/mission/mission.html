@@ -1,0 +1,56 @@
+<section id="capitao" class="section mission bg-leather" aria-labelledby="missao-titulo">
+  <app-ship class="mission__ship" />
+
+  <div class="container mission__grid">
+    <div class="mission__media" appReveal="left">
+      <app-photo-placeholder
+        label="FOTO: o Capitão ao leme"
+        hint="Retrato do barbeiro responsável na cadeira principal"
+        ratio="3 / 4"
+      />
+      <span class="mission__badge">
+        <app-icon name="helm" />
+        <span>Ao leme<br />desde {{ year }}</span>
+      </span>
+    </div>
+
+    <div class="mission__text">
+      <p class="eyebrow" appReveal="fade"><app-icon name="helm" /> A palavra do Capitão</p>
+      <h2 id="missao-titulo" class="mission__title" appReveal [revealDelay]="80">
+        Nossa <em>missão</em>
+      </h2>
+
+      <blockquote class="mission__quote" appReveal [revealDelay]="160">
+        <app-icon name="quote" class="mission__quote-mark" />
+        <p>Toda tripulação precisa de quem saiba conduzir o leme.</p>
+      </blockquote>
+
+      <div appReveal [revealDelay]="240">
+        <p>
+          A nossa missão é ser esse ponto firme na sua rotina: conduzir cada atendimento com
+          maestria, num ambiente onde você se sente em casa, para que saia daqui pronto para
+          qualquer desafio.
+        </p>
+        <p>
+          Cuidar da própria imagem é uma questão de confiança e de respeito por você mesmo. E todo
+          Capitão sabe:
+          <strong>estar pronto muda o jogo.</strong>
+        </p>
+      </div>
+
+      <p class="mission__signature" appReveal="fade" [revealDelay]="320">Capitão da Chácara</p>
+    </div>
+  </div>
+
+  <ul class="container mission__values">
+    @for (v of values; track v.title; let i = $index) {
+      <li class="value" appReveal [revealDelay]="i * 120">
+        <app-icon [name]="v.icon" class="value__icon" />
+        <div>
+          <h3 class="value__title">{{ v.title }}</h3>
+          <p class="value__text">{{ v.text }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

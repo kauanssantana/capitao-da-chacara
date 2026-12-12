@@ -1,0 +1,64 @@
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--fs-2xl);
+}
+
+h3 {
+  font-size: var(--fs-lg);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Palavra em destaque dentro de títulos: <h2>Por que <em>náutico?</em></h2>
+h1 em,
+h2 em {
+  font-style: normal;
+  color: var(--gold-500);
+}
+
+.text-gold {
+  color: var(--gold-500);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--gold-500);
+}
+
+.lead {
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  max-width: 62ch;
+}
+
+.quote {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 400;
+}

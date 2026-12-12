@@ -1,0 +1,111 @@
+// Botões: fundo dourado + texto marinho, ou borda dourada sobre azul.
+.btn {
+  --btn-bg: var(--gold-500);
+  --btn-fg: var(--navy-950);
+  --btn-border: var(--gold-500);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1.5px solid var(--btn-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+
+  // Brilho que atravessa o botão no hover
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 700ms var(--ease-out);
+  }
+
+  app-icon {
+    width: 1.15em;
+    height: 1.15em;
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold);
+
+    &::after {
+      transform: translateX(120%);
+    }
+
+    app-icon:last-child {
+      transform: translateX(3px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn--gold:hover {
+  --btn-bg: var(--gold-300);
+}
+
+.btn--outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--gold-500);
+
+  &:hover {
+    --btn-bg: color-mix(in srgb, var(--gold-500) 12%, transparent);
+    --btn-fg: var(--gold-300);
+  }
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0.55rem 1.1rem;
+  font-size: var(--fs-xs);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+// Link de texto com sublinhado dourado
+.link-gold {
+  color: var(--gold-500);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition:
+    background-size var(--dur) var(--ease-out),
+    color var(--dur);
+
+  &:hover {
+    color: var(--gold-300);
+    background-size: 100% 1px;
+  }
+}

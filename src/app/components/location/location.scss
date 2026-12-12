@@ -1,0 +1,262 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.location {
+  background-color: var(--navy-900);
+}
+
+.location__grid {
+  display: grid;
+  gap: var(--space-6);
+
+  @include bp.up(lg) {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--space-7);
+  }
+}
+
+// ---------- Cartões de informação ----------
+.info {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.info__card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: color-mix(in srgb, var(--navy-950) 70%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+
+  @include bp.up(sm) {
+    padding: var(--space-6);
+  }
+}
+
+.info__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: var(--gold-500);
+  border: 1px solid var(--gold-700);
+  border-radius: 50%;
+}
+
+.info__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.info__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.info__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-base);
+  letter-spacing: 0.08em;
+  color: var(--sand-50);
+}
+
+.info__text {
+  font-style: normal;
+  color: var(--color-text-muted);
+}
+
+.info__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.info__phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.info__phone-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--sand-500);
+}
+
+.info__phone {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--gold-300);
+
+  &:hover {
+    color: var(--gold-500);
+  }
+}
+
+.info__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+// ---------- Status aberto/fechado ----------
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  padding: 4px 10px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: #f2b8a8;
+  background: rgb(220 90 60 / 0.12);
+  border-radius: 999px;
+
+  &--open {
+    color: #9fe3b5;
+    background: rgb(60 200 110 / 0.12);
+  }
+}
+
+.status__dot {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: ping 2s infinite;
+}
+
+@keyframes ping {
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+// ---------- Tabela de horários ----------
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+
+  th,
+  td {
+    padding: var(--space-2) 0;
+    border-bottom: 1px dashed var(--color-line);
+  }
+
+  th {
+    font-weight: 500;
+    text-align: left;
+    color: var(--sand-100);
+  }
+
+  td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--sand-300);
+  }
+
+  tr:last-child th,
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .is-closed td {
+    color: color-mix(in srgb, var(--sand-300) 55%, transparent);
+  }
+
+  .is-today th,
+  .is-today td {
+    color: var(--gold-300);
+    font-weight: 600;
+  }
+}
+
+.hours__today {
+  margin-left: var(--space-2);
+  padding: 1px 8px;
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--navy-950);
+  background: var(--gold-500);
+  border-radius: 999px;
+}
+
+// ---------- Mapa ----------
+.map {
+  position: relative;
+  min-height: 360px;
+  padding: 8px;
+  background: var(--navy-950);
+  border: 1px solid var(--gold-700);
+  border-radius: var(--radius-lg);
+
+  @include bp.up(lg) {
+    min-height: 100%;
+  }
+}
+
+.map__frame {
+  width: 100%;
+  height: 100%;
+  min-height: 342px;
+  border: 0;
+  border-radius: var(--radius);
+  // tom levemente "envelhecido" para combinar com a paleta
+  filter: saturate(0.75) contrast(1.05);
+}
+
+.map__corner {
+  position: absolute;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border: 0 solid var(--gold-500);
+  pointer-events: none;
+
+  &--tl {
+    top: -6px;
+    left: -6px;
+    border-top-width: 3px;
+    border-left-width: 3px;
+    border-top-left-radius: 8px;
+  }
+
+  &--br {
+    right: -6px;
+    bottom: -6px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-bottom-right-radius: 8px;
+  }
+}

@@ -1,0 +1,18 @@
+// Ajustes visuais do Swiper (carrossel de depoimentos)
+.swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+  border: 1.5px solid var(--gold-500);
+  opacity: 0.7;
+  transition:
+    width var(--dur) var(--ease-out),
+    background-color var(--dur);
+}
+
+.swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: 6px;
+  background: var(--gold-500);
+  opacity: 1;
+}

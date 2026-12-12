@@ -1,0 +1,210 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.services {
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      color-mix(in srgb, var(--navy-700) 60%, transparent),
+      transparent 60%
+    ),
+    var(--navy-950);
+}
+
+.services__grid {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp.up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ---------- Card ----------
+.services__item {
+  display: flex;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  background: linear-gradient(165deg, var(--navy-700), var(--navy-900) 70%);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur),
+    box-shadow var(--dur);
+
+  &:hover {
+    border-color: var(--gold-500);
+    transform: translateY(-6px);
+    box-shadow:
+      var(--shadow-card),
+      0 0 0 1px var(--gold-500);
+  }
+
+  &:hover .card__medal {
+    transform: rotate(-18deg);
+    background: var(--gold-500);
+    color: var(--navy-950);
+  }
+}
+
+.card__corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 0 solid var(--gold-500);
+
+  &--tl {
+    top: 12px;
+    left: 12px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+    border-top-left-radius: 6px;
+  }
+
+  &--br {
+    right: 12px;
+    bottom: 12px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-bottom-right-radius: 6px;
+  }
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.card__medal {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  font-size: 34px;
+  color: var(--gold-500);
+  background: var(--navy-950);
+  border: 2px solid var(--gold-500);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px var(--navy-800),
+    0 0 0 6px var(--color-line);
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    background-color var(--dur),
+    color var(--dur);
+}
+
+.card__route {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+
+.card__name {
+  font-size: var(--fs-xl);
+  color: var(--sand-50);
+}
+
+.card__tagline {
+  margin: var(--space-1) 0 var(--space-4);
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: var(--fs-md);
+  color: var(--gold-300);
+}
+
+.card__desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.card__features {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-6);
+  padding: var(--space-4) 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--color-line);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--fs-sm);
+    color: var(--sand-100);
+  }
+
+  app-icon {
+    color: var(--gold-500);
+    font-size: 0.95rem;
+  }
+}
+
+.card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold-500);
+
+  app-icon {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  &:hover {
+    color: var(--gold-300);
+
+    app-icon {
+      transform: translateX(5px);
+    }
+  }
+
+  // o card inteiro fica clicável
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+}
+
+// ---------- Chamada final ----------
+.services__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  text-align: center;
+
+  p {
+    color: var(--color-text-muted);
+  }
+}

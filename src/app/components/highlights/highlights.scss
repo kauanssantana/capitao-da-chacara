@@ -1,0 +1,200 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+// Seção clara, como um mapa antigo em papel
+.highlights {
+  overflow: hidden;
+  color: var(--navy-900);
+  background-color: var(--sand-100);
+  background-image:
+    radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      color-mix(in srgb, var(--sand-500) 45%, transparent)
+    ),
+    linear-gradient(color-mix(in srgb, var(--navy-900) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--navy-900) 6%, transparent) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    88px 88px,
+    88px 88px;
+  isolation: isolate;
+}
+
+.highlights__rose {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: min(900px, 140vw);
+  color: var(--navy-900);
+  opacity: 0.06;
+  transform: translate(-50%, -50%);
+  --ink: transparent;
+}
+
+// ---------- Números ----------
+.stats {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp.up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-6) var(--space-5);
+  background: color-mix(in srgb, var(--sand-50) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--navy-900) 14%, transparent);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 34px -22px rgb(0 25 64 / 0.45);
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 40px -22px rgb(0 25 64 / 0.55);
+  }
+}
+
+.stat--featured {
+  color: var(--sand-100);
+  background: linear-gradient(160deg, var(--navy-700), var(--navy-950));
+  border-color: var(--gold-500);
+
+  .stat__value {
+    color: var(--gold-500);
+  }
+  .stat__title {
+    color: var(--sand-50);
+  }
+  .stat__text {
+    color: var(--color-text-muted);
+  }
+}
+
+.stat__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-4);
+  font-size: 22px;
+  color: var(--gold-500);
+  background: var(--navy-900);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-500) 35%, transparent);
+}
+
+.stat__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 2rem + 2vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--navy-900);
+  font-variant-numeric: tabular-nums;
+
+  &--text {
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
+    line-height: 1.15;
+    min-height: 1em;
+  }
+}
+
+.stat__stars {
+  display: flex;
+  gap: 3px;
+  margin-top: var(--space-2);
+  color: var(--gold-500);
+}
+
+.stat__title {
+  margin-top: var(--space-4);
+  font-size: var(--fs-base);
+  letter-spacing: 0.06em;
+  color: var(--navy-900);
+}
+
+.stat__text {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  color: color-mix(in srgb, var(--navy-900) 75%, transparent);
+}
+
+.stat__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold-500);
+
+  &:hover {
+    color: var(--gold-300);
+  }
+}
+
+// ---------- A bordo ----------
+.onboard {
+  margin-top: var(--space-8);
+  text-align: center;
+}
+
+.onboard__title {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+
+.onboard__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--navy-900);
+    background: var(--sand-50);
+    border: 1px solid color-mix(in srgb, var(--navy-900) 18%, transparent);
+    border-radius: 999px;
+  }
+
+  app-icon {
+    font-size: 1.1rem;
+    color: var(--gold-700);
+  }
+}

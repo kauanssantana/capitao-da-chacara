@@ -1,0 +1,57 @@
+<section id="diferenciais" class="section highlights" aria-labelledby="diferenciais-titulo">
+  <app-compass-rose class="highlights__rose" />
+
+  <div class="container">
+    <app-section-title
+      eyebrow="Por que embarcar na Capitão?"
+      titleId="diferenciais-titulo"
+      icon="star"
+      tone="dark"
+    >
+      Atendimento de primeira, <em>ambiente único</em>
+      <p lead>E maestria em cada detalhe. É por isso que a tripulação volta e indica.</p>
+    </app-section-title>
+
+    <ul class="stats">
+      @for (h of highlights; track h.title; let i = $index; let first = $first) {
+        <li class="stat" [class.stat--featured]="first" appReveal [revealDelay]="i * 120">
+          <span class="stat__icon"><app-icon [name]="h.icon" /></span>
+
+          @if (h.countTo) {
+            <p class="stat__value">
+              <span [appCountUp]="h.countTo" [decimals]="h.decimals ?? 0">{{ h.value }}</span>
+            </p>
+          } @else {
+            <p class="stat__value stat__value--text">{{ h.value }}</p>
+          }
+
+          @if (first) {
+            <span class="stat__stars" aria-label="5 estrelas">
+              @for (s of stars; track s) {
+                <app-icon name="star" />
+              }
+            </span>
+          }
+
+          <h3 class="stat__title">{{ h.title }}</h3>
+          <p class="stat__text">{{ h.text }}</p>
+
+          @if (first) {
+            <a class="stat__link" [href]="site.maps.placeUrl" target="_blank" rel="noopener">
+              Ver no Google <app-icon name="arrow-right" />
+            </a>
+          }
+        </li>
+      }
+    </ul>
+
+    <div class="onboard" appReveal>
+      <p class="onboard__title">A bordo você encontra</p>
+      <ul class="onboard__list">
+        @for (item of onBoard; track item.label) {
+          <li><app-icon [name]="item.icon" /> {{ item.label }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+<section id="a-casa" class="section origin bg-chart" aria-labelledby="origem-titulo">
+  <div class="container origin__grid">
+    <div class="origin__text">
+      <app-section-title
+        eyebrow="Diário de bordo"
+        titleId="origem-titulo"
+        align="start"
+        icon="compass"
+      >
+        Por que <em>náutico?</em>
+      </app-section-title>
+
+      <p class="origin__lead" appReveal>
+        Porque todo homem é capitão da própria jornada. É ele quem decide o rumo, segura o leme
+        quando o mar fica agitado e sabe que
+        <strong>toda grande jornada começa com preparação.</strong>
+      </p>
+      <p appReveal [revealDelay]="100">
+        Foi dessa ideia que nasceu a Capitão da Chácara: um porto na Chácara Santo Antônio onde
+        tradição e estilo se encontram. Um espaço pensado para o homem moderno que valoriza cuidado
+        e bom atendimento, com cortes precisos, barba bem feita e um ambiente confortável, que
+        convida a desacelerar.
+      </p>
+      <p appReveal [revealDelay]="200">
+        Da âncora na coluna ao mural do navio, cada detalhe da casa lembra a mesma coisa:
+        <em class="origin__motto">o seu visual não pode ficar à deriva.</em>
+      </p>
+    </div>
+
+    <div class="origin__media" appReveal="right">
+      <app-photo-placeholder
+        class="origin__photo"
+        label="FOTO: fachada da barbearia"
+        hint="Fachada na Rua Alexandre Dumas, com a placa do Capitão"
+        ratio="4 / 5"
+      />
+      <app-compass-rose #compass class="origin__compass" />
+    </div>
+  </div>
+
+  <ul class="container origin__pillars">
+    @for (p of pillars; track p.title; let i = $index) {
+      <li class="pillar" appReveal [revealDelay]="i * 120">
+        <span class="pillar__icon"><app-icon [name]="p.icon" /></span>
+        <h3 class="pillar__title">{{ p.title }}</h3>
+        <p class="pillar__text">{{ p.text }}</p>
+      </li>
+    }
+  </ul>
+</section>
