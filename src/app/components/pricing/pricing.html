@@ -1,0 +1,114 @@
+<section id="precos" class="section pricing bg-leather" aria-labelledby="precos-titulo">
+  <div class="container">
+    <app-section-title eyebrow="Tabela de bordo" titleId="precos-titulo" icon="scroll">
+      Serviços e <em>valores</em>
+      <p lead>
+        Todos os serviços da casa, com preço e tempo de cadeira. Escolha a rota, agende online e
+        chegue na hora marcada.
+      </p>
+    </app-section-title>
+
+    <!-- Destaque da casa -->
+    <article class="featured" appReveal="zoom" aria-labelledby="precos-destaque">
+      <span class="featured__corner featured__corner--tl" aria-hidden="true"></span>
+      <span class="featured__corner featured__corner--br" aria-hidden="true"></span>
+
+      <div class="featured__body">
+        <p class="featured__eyebrow"><app-icon name="helm" /> Destaque da casa</p>
+        <h3 class="featured__name" id="precos-destaque">{{ featured.name }}</h3>
+        <ul class="featured__includes">
+          @for (inc of featured.includes; track inc) {
+            <li><app-icon name="check" /> {{ inc }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="featured__aside">
+        <p class="featured__price">{{ price(featured.price) }}</p>
+        <p class="featured__time">
+          <app-icon name="clock" /> {{ featured.duration }} min de cadeira
+        </p>
+        <a class="btn btn--gold" [href]="bookingUrl" target="_blank" rel="noopener">
+          <app-icon name="anchor" /> Quero essa experiência
+        </a>
+      </div>
+    </article>
+
+    <!-- Cardápio -->
+    <div class="menu">
+      @for (g of groups; track g.title; let gi = $index) {
+        <section
+          class="sheet"
+          appReveal
+          [revealDelay]="(gi % 2) * 120"
+          [attr.aria-labelledby]="'precos-grupo-' + gi"
+        >
+          <h3 class="sheet__title" [id]="'precos-grupo-' + gi">
+            <app-icon [name]="g.icon" /> {{ g.title }}
+          </h3>
+          <ul class="sheet__list">
+            @for (item of g.items; track item.name) {
+              <li class="row">
+                <div class="row__line">
+                  <span class="row__name">{{ item.name }}</span>
+                  <span class="row__dots" aria-hidden="true"></span>
+                  <span class="row__price">
+                    @if (item.from) {
+                      <small>a partir de</small>
+                    }
+                    {{ price(item.price) }}
+                  </span>
+                </div>
+                <p class="row__meta">
+                  @if (item.detail) {
+                    <span>{{ item.detail }}</span>
+                  }
+                  <span class="row__time"> <app-icon name="clock" /> {{ item.duration }} min </span>
+                </p>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+
+    <p class="pricing__note" appReveal="fade">
+      Valores sujeitos a alteração. Nos serviços “a partir de”, o valor final é confirmado no
+      atendimento.
+    </p>
+
+    <!-- Agendamento online -->
+    <div class="booking" appReveal>
+      <div class="booking__text">
+        <p class="eyebrow booking__eyebrow"><app-icon name="calendar" /> Agendamento online</p>
+        <h3 class="booking__title" id="precos-agendar">Marque sua rota em <em>3 passos</em></h3>
+        <ol class="booking__steps">
+          <li><span>1</span> Escolha o serviço na tabela de bordo</li>
+          <li><span>2</span> Escolha o profissional, o dia e o horário</li>
+          <li><span>3</span> Confirme e é só chegar: a cadeira estará pronta</li>
+        </ol>
+      </div>
+
+      <div class="booking__actions">
+        <a class="btn btn--gold btn--block" [href]="bookingUrl" target="_blank" rel="noopener">
+          <app-icon name="calendar" /> Agendar online agora
+        </a>
+        <a class="btn btn--outline btn--block" [href]="whatsapp" target="_blank" rel="noopener">
+          <app-icon name="whatsapp" /> Prefiro pelo WhatsApp
+        </a>
+        <p class="booking__hint">
+          O agendamento é feito pelo AppBarber, a plataforma de reservas da casa.
+        </p>
+      </div>
+
+      <div class="booking__pay">
+        <p class="booking__pay-title">Formas de pagamento</p>
+        <ul class="booking__pay-list">
+          @for (p of payments; track p.label) {
+            <li><app-icon [name]="p.icon" /> {{ p.label }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

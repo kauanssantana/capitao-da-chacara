@@ -7,11 +7,12 @@ import { Highlights } from './components/highlights/highlights';
 import { LocationSection } from './components/location/location';
 import { Mission } from './components/mission/mission';
 import { Origin } from './components/origin/origin';
+import { Pricing } from './components/pricing/pricing';
 import { Services } from './components/services/services';
 import { Testimonials } from './components/testimonials/testimonials';
 import { WhatsappFloat } from './components/whatsapp-float/whatsapp-float';
 import { BackToTop } from './components/back-to-top/back-to-top';
-import { OPENING_HOURS, SITE } from './data/site.data';
+import { OPENING_HOURS, PAYMENT_METHODS, SITE } from './data/site.data';
 import { RopeDivider } from './shared/rope-divider/rope-divider';
 
 @Component({
@@ -20,6 +21,7 @@ import { RopeDivider } from './shared/rope-divider/rope-divider';
     Header,
     Hero,
     Origin,
+    Pricing,
     Mission,
     Services,
     Gallery,
@@ -44,12 +46,14 @@ import { RopeDivider } from './shared/rope-divider/rope-divider';
       <app-rope-divider ornament="helm" />
       <app-services />
       <app-rope-divider ornament="compass" />
-      <app-gallery />
+      <app-pricing />
       <app-rope-divider ornament="anchor" />
-      <app-highlights />
+      <app-gallery />
       <app-rope-divider ornament="helm" />
-      <app-testimonials />
+      <app-highlights />
       <app-rope-divider ornament="compass" />
+      <app-testimonials />
+      <app-rope-divider ornament="anchor" />
       <app-location />
     </main>
 
@@ -80,6 +84,11 @@ function addStructuredData(doc: Document): void {
     logo: 'img/logo-640.webp',
     telephone: ['+55 11 97191-1519', '+55 11 91436-0628'],
     priceRange: '$$',
+    currenciesAccepted: 'BRL',
+    paymentAccepted: PAYMENT_METHODS.map((p) => p.label).join(', '),
+    amenityFeature: ['Wi-fi', 'Estacionamento conveniado', 'Acessibilidade', 'Atende crianças'].map(
+      (name) => ({ '@type': 'LocationFeatureSpecification', name, value: true }),
+    ),
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE.address.street,

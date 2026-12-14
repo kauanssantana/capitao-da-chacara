@@ -35,7 +35,7 @@
       appReveal
     >
       @for (item of items(); track item.label; let i = $index) {
-        <li [class]="'grid__item grid__item--' + (item.size ?? 'normal')" [style.--i]="i">
+        <li [class]="'grid__item grid__item--' + (item.size ?? 'normal')" [style.--i]="i % preview">
           <app-photo-placeholder
             [label]="item.label"
             [hint]="item.hint"
@@ -45,6 +45,14 @@
         </li>
       }
     </ul>
+
+    @if (hidden() > 0) {
+      <div class="gallery__expand">
+        <button type="button" class="btn btn--outline" (click)="showMore()">
+          <app-icon name="camera" /> Ver mais trabalhos (+{{ hidden() }})
+        </button>
+      </div>
+    }
 
     <p class="gallery__more" appReveal>
       Quer ver mais do dia a dia a bordo?

@@ -51,3 +51,21 @@ export interface Testimonial {
   name: string;
   text: string;
 }
+
+export interface PriceItem {
+  name: string;
+  /** O que está incluso, exibido em letra menor abaixo do nome */
+  detail?: string;
+  /** Valor em reais. null = "Consultar" */
+  price: number | null;
+  /** Mostra "a partir de" antes do valor */
+  from?: boolean;
+  /** Tempo de cadeira, em minutos */
+  duration: number;
+}
+
+export interface PriceGroup {
+  title: string;
+  icon: IconName;
+  items: PriceItem[];
+}

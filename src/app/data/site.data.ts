@@ -9,6 +9,7 @@ import type {
   Highlight,
   NavItem,
   OpeningHours,
+  PriceGroup,
   Service,
   Testimonial,
 } from './site.models';
@@ -21,6 +22,16 @@ export const SITE = {
   foundedYear: 2023,
 
   bookingUrl: 'https://beacons.ai/capitaodachacara',
+
+  /** Agendamento online (AppBarber): serviços, profissionais e horários livres */
+  appBarberUrl: 'https://sites.appbarber.com.br/barbeariacapitao',
+
+  /** Estacionamento conveniado */
+  parking: {
+    name: 'Dumas Park',
+    address: 'Rua Alexandre Dumas, 1521',
+    note: 'do outro lado da rua',
+  },
 
   /** Telefones — os dois também atendem no WhatsApp (o primeiro é o principal) */
   phones: [
@@ -93,6 +104,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'A Casa', nautical: 'Nossa origem', target: 'a-casa' },
   { label: 'Capitão', nautical: 'Ao leme', target: 'capitao' },
   { label: 'Serviços', nautical: 'Rotas de bordo', target: 'servicos' },
+  { label: 'Preços', nautical: 'Tabela de bordo', target: 'precos' },
   { label: 'Galeria', nautical: 'Diário de bordo', target: 'galeria' },
   { label: 'Contato', nautical: 'Porto de chegada', target: 'contato' },
 ];
@@ -127,8 +139,8 @@ export const SERVICES: Service[] = [
     icon: 'steam',
     tagline: 'O ritual completo',
     description:
-      'Vapor, toalhas quentes, esfoliação e massagem facial. É a pausa da semana para quem vive segurando o leme: você desacelera e sai pronto para qualquer mar.',
-    features: ['Vapor de ozônio', 'Esfoliação e massagem facial', 'Toalhas quentes e frias'],
+      'Toalha quente, massagem e o cuidado da barba feito sem pressa. É a pausa da semana para quem vive segurando o leme: você desacelera e sai pronto para qualquer mar.',
+    features: ['Toalha quente', 'Massagem relaxante', 'Cuidado completo da barba'],
   },
 ];
 
@@ -187,10 +199,15 @@ export const GALLERY: GalleryItem[] = [
     src: 'img/galeria/corte-social.webp',
   },
   {
-    label: 'FOTO DE TRABALHO: barboterapia com toalha quente',
+    label: 'FOTO DE TRABALHO: degradê com risca na lateral',
     category: 'trabalho',
-    size: 'wide',
-    src: 'img/galeria/barboterapia-toalha-quente.webp',
+    size: 'tall',
+    src: 'img/galeria/degrade-com-risca.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: corte sob medida para o visagismo',
+    category: 'trabalho',
+    src: 'img/galeria/corte-sob-medida.webp',
   },
   {
     label: 'FOTO DE TRABALHO: degradê com topete texturizado',
@@ -198,9 +215,32 @@ export const GALLERY: GalleryItem[] = [
     src: 'img/galeria/degrade-texturizado.webp',
   },
   {
+    label: 'FOTO DE TRABALHO: barboterapia com toalha quente',
+    category: 'trabalho',
+    size: 'wide',
+    src: 'img/galeria/barboterapia-toalha-quente.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: moicano com barba desenhada',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/moicano.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: textura com efeito matte',
+    category: 'trabalho',
+    src: 'img/galeria/textura-matte.webp',
+  },
+  {
     label: 'FOTO DE TRABALHO: barba alinhada',
     category: 'trabalho',
     src: 'img/galeria/barba-alinhada.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: degradê navalhado',
+    category: 'trabalho',
+    size: 'wide',
+    src: 'img/galeria/degrade-navalhado.webp',
   },
   {
     label: 'FOTO DE TRABALHO: degradê com volume no topo',
@@ -209,10 +249,66 @@ export const GALLERY: GalleryItem[] = [
     src: 'img/galeria/degrade-com-volume.webp',
   },
   {
+    label: 'FOTO DE TRABALHO: corte e barba social',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/corte-e-barba-social.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: acabamento na tesoura',
+    category: 'trabalho',
+    src: 'img/galeria/acabamento-na-tesoura.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: nuca em degradê texturizado',
+    category: 'trabalho',
+    src: 'img/galeria/nuca-degrade-texturizado.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: cliente pronto para zarpar',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/cliente-satisfeito.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: corte na tesoura',
+    category: 'trabalho',
+    src: 'img/galeria/corte-na-tesoura.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: barba e degradê',
+    category: 'trabalho',
+    src: 'img/galeria/barba-e-degrade.webp',
+  },
+  {
     label: 'FOTO DE TRABALHO: mullet texturizado',
     category: 'trabalho',
     size: 'tall',
     src: 'img/galeria/mullet-texturizado.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: topete com barba desenhada',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/topete-e-barba-desenhada.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: corte com barba cheia',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/corte-e-barba-cheia.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: corte clássico',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/corte-classico.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: barba na máquina',
+    category: 'trabalho',
+    size: 'wide',
+    src: 'img/galeria/barba-na-maquina.webp',
   },
   {
     label: 'FOTO DE TRABALHO: degradê baixo com textura',
@@ -220,9 +316,9 @@ export const GALLERY: GalleryItem[] = [
     src: 'img/galeria/degrade-baixo.webp',
   },
   {
-    label: 'FOTO DE TRABALHO: barba e degradê',
+    label: 'FOTO DE TRABALHO: acabamento na nuca',
     category: 'trabalho',
-    src: 'img/galeria/barba-e-degrade.webp',
+    src: 'img/galeria/acabamento-na-nuca.webp',
   },
 ];
 
@@ -262,7 +358,103 @@ export const ON_BOARD: { label: string; icon: IconName }[] = [
   { label: 'Sala gamer', icon: 'gamepad' },
   { label: 'Cerveja gelada', icon: 'beer' },
   { label: 'Ambiente climatizado', icon: 'snowflake' },
+  { label: 'Wi-fi liberado', icon: 'wifi' },
+  { label: 'Estacionamento conveniado', icon: 'parking' },
+  { label: 'Acessibilidade', icon: 'accessibility' },
   { label: 'Atendemos homens e crianças', icon: 'users' },
+];
+
+// ---------- Tabela de preços ----------
+// Mesmos valores do agendamento online (AppBarber). Ao mudar um preço lá, atualize aqui.
+export const PRICE_LIST: PriceGroup[] = [
+  {
+    title: 'Cortes',
+    icon: 'scissors',
+    items: [
+      { name: 'Corte', price: 70, duration: 30 },
+      { name: 'Corte infantil', price: 60, duration: 30 },
+      { name: 'Acabamento (pezinho)', price: 25, duration: 30 },
+      { name: 'Corte ou barba assinatura', detail: 'Plano mensal', price: null, duration: 30 },
+    ],
+  },
+  {
+    title: 'Barba',
+    icon: 'razor',
+    items: [
+      { name: 'Barba', price: 60, duration: 30 },
+      { name: 'Barboterapia', detail: 'Toalha quente + massagem', price: 70, duration: 45 },
+      { name: 'Coloração de barba', price: 60, duration: 30 },
+      { name: 'Pigmentação de barba', price: 80, duration: 30 },
+    ],
+  },
+  {
+    title: 'Combos',
+    icon: 'helm',
+    items: [
+      { name: 'Corte e barba', price: 110, duration: 60 },
+      {
+        name: 'Corte e barboterapia',
+        detail: 'Toalha quente + massagem',
+        price: 130,
+        duration: 60,
+      },
+      {
+        name: 'Combo Full Estética',
+        detail: 'Corte + barboterapia + limpeza de pele + limpeza de sobrancelha + depilação',
+        price: 220,
+        duration: 90,
+      },
+    ],
+  },
+  {
+    title: 'Química e tratamentos',
+    icon: 'steam',
+    items: [
+      { name: 'Hidratação', price: 25, duration: 30 },
+      { name: 'Botox', price: 99.9, duration: 30 },
+      { name: 'Camuflagem de fios brancos', price: 75, duration: 90 },
+      { name: 'Luzes / reflexos', price: 120, from: true, duration: 90 },
+      { name: 'Platinado / nevou', price: 150, from: true, duration: 90 },
+      { name: 'Relaxamento', price: 150, from: true, duration: 90 },
+      { name: 'Selagem / progressiva masculina', price: 150, duration: 90 },
+    ],
+  },
+  {
+    title: 'Estética',
+    icon: 'star',
+    items: [
+      { name: 'Limpeza de pele', price: 30, duration: 30 },
+      { name: 'Limpeza de sobrancelha', price: 30, duration: 30 },
+      { name: 'Sobrancelha na pinça', price: 40, duration: 30 },
+      { name: 'Depilação de nariz/orelha', detail: 'Com cera', price: 30, duration: 30 },
+    ],
+  },
+];
+
+/** Serviço em destaque no topo da tabela */
+export const FEATURED_SERVICE = {
+  name: 'Experiência do Capitão',
+  includes: ['Corte', 'Barboterapia', 'Sobrancelha', 'Bebida'],
+  price: 150,
+  duration: 90,
+};
+
+/** Formata o valor no padrão brasileiro: 70 → "R$ 70", 99.9 → "R$ 99,90" */
+export function formatPrice(value: number | null): string {
+  if (value === null) return 'Consultar';
+  const cents = Number.isInteger(value) ? 0 : 2;
+  return (
+    'R$ ' +
+    value.toLocaleString('pt-BR', { minimumFractionDigits: cents, maximumFractionDigits: 2 })
+  );
+}
+
+// ---------- Formas de pagamento ----------
+export const PAYMENT_METHODS: { label: string; icon: IconName }[] = [
+  { label: 'Dinheiro', icon: 'cash' },
+  { label: 'Cartão de crédito', icon: 'card' },
+  { label: 'Cartão de débito', icon: 'card' },
+  { label: 'PIX', icon: 'pix' },
 ];
 
 // ---------- Depoimentos ----------

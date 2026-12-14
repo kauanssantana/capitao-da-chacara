@@ -22,11 +22,23 @@ export class Gallery {
     { id: 'trabalho', label: 'Trabalhos' },
   ];
 
+  /** Quantos trabalhos aparecem antes do botão "Ver mais trabalhos" */
+  protected readonly preview = 16;
+
   protected readonly tab = signal<Tab>('casa');
-  protected readonly items = computed(() => GALLERY.filter((g) => g.category === this.tab()));
+  protected readonly expanded = signal(false);
+  private readonly all = computed(() => GALLERY.filter((g) => g.category === this.tab()));
+  protected readonly items = computed(() =>
+    this.expanded() ? this.all() : this.all().slice(0, this.preview),
+  );
+  protected readonly hidden = computed(() => this.all().length - this.items().length);
 
   protected select(tab: Tab): void {
     this.tab.set(tab);
+  }
+
+  protected showMore(): void {
+    this.expanded.set(true);
   }
 
   /** Setas esquerda/direita alternam as abas (padrão de acessibilidade de tabs) */

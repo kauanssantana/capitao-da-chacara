@@ -104,6 +104,12 @@
   }
 }
 
+.gallery__expand {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
 .gallery__more {
   display: flex;
   flex-wrap: wrap;

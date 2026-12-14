@@ -24,6 +24,13 @@ export type IconName =
   | 'check'
   | 'camera'
   | 'route'
+  | 'wifi'
+  | 'parking'
+  | 'accessibility'
+  | 'cash'
+  | 'card'
+  | 'pix'
+  | 'scroll'
   | 'whatsapp'
   | 'instagram'
   | 'facebook';
@@ -185,6 +192,38 @@ export type IconName =
             stroke-dasharray="2 2.4"
           />
           <path d="m15.5 2 3 2.5-3 2.5" />
+        }
+        @case ('wifi') {
+          <path
+            d="M2.5 9.2a13.5 13.5 0 0 1 19 0M5.6 12.4a9 9 0 0 1 12.8 0M8.7 15.6a4.6 4.6 0 0 1 6.6 0"
+          />
+          <circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none" />
+        }
+        @case ('parking') {
+          <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+          <path d="M9.5 17V7.5h3.3a3 3 0 0 1 0 6H9.5" />
+        }
+        @case ('accessibility') {
+          <circle cx="12" cy="4.6" r="1.9" />
+          <path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6M12 14.6 8.6 21M12 14.6l3.4 6.4" />
+        }
+        @case ('cash') {
+          <rect x="2.5" y="6.5" width="19" height="11" rx="1.5" />
+          <circle cx="12" cy="12" r="2.7" />
+          <path d="M6 9.5v5M18 9.5v5" />
+        }
+        @case ('card') {
+          <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
+          <path d="M2.5 9.8h19M6 15h4.5" />
+        }
+        @case ('pix') {
+          <path d="M12 2.8 21.2 12 12 21.2 2.8 12z" />
+          <path d="M7.4 7.4 12 12l4.6-4.6M7.4 16.6 12 12l4.6 4.6" />
+        }
+        @case ('scroll') {
+          <path d="M8 3.5h10.5a2 2 0 0 1 2 2v1.5H16" />
+          <path d="M8 3.5a2 2 0 0 0-2 2v13a2 2 0 0 1-2 2h10a2 2 0 0 0 2-2V5.5a2 2 0 0 0-2-2" />
+          <path d="M9.5 9h3.5M9.5 12.5h3.5M9.5 16h2.5" />
         }
         @case ('whatsapp') {
           <path

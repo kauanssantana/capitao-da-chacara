@@ -17,6 +17,13 @@
               {{ site.address.district }}, {{ site.address.city }} - {{ site.address.state }}<br />
               CEP {{ site.address.zip }}
             </address>
+            <p class="info__parking">
+              <app-icon name="parking" />
+              <span>
+                <strong>Estacionamento conveniado:</strong> {{ site.parking.name }},
+                {{ site.parking.address }} ({{ site.parking.note }})
+              </span>
+            </p>
             <a
               class="info__link link-gold"
               [href]="site.maps.directionsUrl"
