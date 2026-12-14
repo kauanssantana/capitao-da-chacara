@@ -139,44 +139,91 @@ export const OPENING_HOURS: OpeningHours[] = [
   { label: 'Domingo', days: [0] },
 ];
 
-// ---------- Galeria (blocos reservados até chegarem as fotos) ----------
+// ---------- Galeria ----------
+// Fotos em public/img/galeria/. Sem "src", o item volta a ser um bloco reservado com a legenda.
 export const GALLERY: GalleryItem[] = [
   {
-    label: 'FOTO: ambiente interno com mesa de sinuca',
-    hint: 'Vista ampla do salão com a sinuca em primeiro plano',
+    label: 'FOTO: salão com mesa de sinuca e âncora na coluna',
     category: 'casa',
     size: 'large',
+    src: 'img/galeria/sinuca-e-ancora.webp',
   },
-  { label: 'FOTO: poltronas chesterfield', hint: 'Cadeiras de couro marrom', category: 'casa' },
   {
-    label: 'FOTO: âncora na coluna',
-    hint: 'Detalhe da coluna com corda e âncora',
+    label: 'FOTO: âncora na coluna revestida de corda',
     category: 'casa',
     size: 'tall',
+    src: 'img/galeria/ancora-na-coluna.webp',
   },
   {
-    label: 'FOTO: espelhos iluminados',
-    hint: 'Bancadas com espelhos redondos e luz dourada',
+    label: 'FOTO: salão com espelhos iluminados e sinuca',
     category: 'casa',
+    size: 'tall',
+    src: 'img/galeria/salao.webp',
   },
   {
-    label: 'FOTO: mural do navio',
-    hint: 'Parede com a ilustração do navio',
+    label: 'FOTO: poltronas chesterfield de couro',
     category: 'casa',
-    size: 'wide',
+    src: 'img/galeria/chesterfield.webp',
   },
-  { label: 'FOTO: sala gamer', hint: 'Espaço de espera com videogame', category: 'casa' },
-  { label: 'FOTO DE TRABALHO 1: corte social', category: 'trabalho', size: 'tall' },
-  { label: 'FOTO DE TRABALHO 2: degradê navalhado', category: 'trabalho' },
-  { label: 'FOTO DE TRABALHO 3: barba alinhada', category: 'trabalho' },
   {
-    label: 'FOTO DE TRABALHO 4: barboterapia',
-    hint: 'Cliente com toalha quente',
+    label: 'FOTO: cadeiras e espelhos redondos iluminados',
+    category: 'casa',
+    src: 'img/galeria/espelhos-iluminados.webp',
+  },
+  {
+    label: 'FOTO: mural do navio na sala de espera',
+    category: 'casa',
+    src: 'img/galeria/mural-do-navio.webp',
+  },
+  {
+    label: 'FOTO: sala gamer',
+    category: 'casa',
+    src: 'img/galeria/sala-gamer.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: corte social penteado',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/corte-social.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: barboterapia com toalha quente',
     category: 'trabalho',
     size: 'wide',
+    src: 'img/galeria/barboterapia-toalha-quente.webp',
   },
-  { label: 'FOTO DE TRABALHO 5: antes e depois', category: 'trabalho' },
-  { label: 'FOTO DE TRABALHO 6: acabamento e finalização', category: 'trabalho' },
+  {
+    label: 'FOTO DE TRABALHO: degradê com topete texturizado',
+    category: 'trabalho',
+    src: 'img/galeria/degrade-texturizado.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: barba alinhada',
+    category: 'trabalho',
+    src: 'img/galeria/barba-alinhada.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: degradê com volume no topo',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/degrade-com-volume.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: mullet texturizado',
+    category: 'trabalho',
+    size: 'tall',
+    src: 'img/galeria/mullet-texturizado.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: degradê baixo com textura',
+    category: 'trabalho',
+    src: 'img/galeria/degrade-baixo.webp',
+  },
+  {
+    label: 'FOTO DE TRABALHO: barba e degradê',
+    category: 'trabalho',
+    src: 'img/galeria/barba-e-degrade.webp',
+  },
 ];
 
 // ---------- Diferenciais ----------
