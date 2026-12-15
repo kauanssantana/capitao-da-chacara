@@ -32,6 +32,7 @@ export type IconName =
   | 'pix'
   | 'scroll'
   | 'droplet'
+  | 'gift'
   | 'sparkle'
   | 'whatsapp'
   | 'instagram'
@@ -234,6 +235,11 @@ export type IconName =
         @case ('sparkle') {
           <path d="M10 3.5 11.7 8.3 16.5 10l-4.8 1.7L10 16.5 8.3 11.7 3.5 10l4.8-1.7z" />
           <path d="M18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+        }
+        @case ('gift') {
+          <rect x="3.5" y="8.5" width="17" height="4" rx="1" />
+          <path d="M5 12.5v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5M12 8.5V21" />
+          <path d="M12 8.5S10.8 3.5 8 3.5a2.5 2.5 0 0 0 0 5M12 8.5s1.2-5 4-5a2.5 2.5 0 0 1 0 5" />
         }
         @case ('whatsapp') {
           <path

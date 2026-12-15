@@ -78,6 +78,20 @@
       atendimento.
     </p>
 
+    <!-- Cortesias da casa -->
+    <ul class="perks" aria-label="Cortesias da casa">
+      @for (p of perks; track p.title; let i = $index) {
+        <li class="perk" appReveal [revealDelay]="i * 120">
+          <span class="perk__icon"><app-icon [name]="p.icon" /></span>
+          <div>
+            <p class="perk__kicker">{{ p.kicker }}</p>
+            <h3 class="perk__title">{{ p.title }}</h3>
+            <p class="perk__text">{{ p.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+
     <!-- Agendamento online -->
     <div class="booking" appReveal>
       <div class="booking__text">

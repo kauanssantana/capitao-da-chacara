@@ -491,6 +491,22 @@ export function formatPrice(value: number | null): string {
   );
 }
 
+// ---------- Cortesias da casa ----------
+export const PERKS: { icon: IconName; kicker: string; title: string; text: string }[] = [
+  {
+    icon: 'beer',
+    kicker: 'Boas-vindas a bordo',
+    title: 'A primeira bebida é por conta da casa',
+    text: 'Sua experiência já começa diferente: chegou, sentou, a primeira é nossa.',
+  },
+  {
+    icon: 'gift',
+    kicker: 'Traga a tripulação',
+    title: 'Corte grátis a cada 2 indicações',
+    text: 'Indicou dois amigos para a Capitão, ganhou um corte. Pergunte como funciona ao agendar.',
+  },
+];
+
 // ---------- Formas de pagamento ----------
 export const PAYMENT_METHODS: { label: string; icon: IconName }[] = [
   { label: 'Dinheiro', icon: 'cash' },
