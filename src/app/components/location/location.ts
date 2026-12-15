@@ -1,4 +1,11 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { fullAddress, OPENING_HOURS, SITE, whatsappUrl } from '../../data/site.data';
 import { OpeningHours } from '../../data/site.models';
@@ -42,10 +49,18 @@ export class LocationSection {
   protected readonly status = signal<Status | null>(null);
 
   constructor() {
+    const destroyRef = inject(DestroyRef);
+
     afterNextRender(() => {
-      const { day, minutes } = nowInSaoPaulo();
-      this.today.set(day);
-      this.status.set(computeStatus(day, minutes));
+      const update = () => {
+        const { day, minutes } = nowInSaoPaulo();
+        this.today.set(day);
+        this.status.set(computeStatus(day, minutes));
+      };
+      update();
+      // quem deixa a aba aberta continua vendo o status certo
+      const timer = setInterval(update, 60_000);
+      destroyRef.onDestroy(() => clearInterval(timer));
     });
   }
 

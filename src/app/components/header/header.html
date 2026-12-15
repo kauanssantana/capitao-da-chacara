@@ -39,6 +39,7 @@
   </a>
 
   <button
+    #burger
     type="button"
     class="burger"
     [attr.aria-expanded]="menuOpen()"
@@ -54,6 +55,7 @@
 
 <!-- Menu do celular -->
 <div
+  #drawer
   id="menu-mobile"
   class="drawer"
   [attr.aria-hidden]="!menuOpen()"

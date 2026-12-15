@@ -55,6 +55,7 @@ export class Origin {
     afterNextRender(async () => {
       if (prefersReducedMotion()) return;
       const { gsap } = await loadGsap();
+      if (destroyRef.destroyed) return;
       const el = this.compass().nativeElement as HTMLElement;
       const ctx = gsap.context(() => {
         gsap.fromTo(

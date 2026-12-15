@@ -1,5 +1,13 @@
 @if (src(); as photo) {
-  <img class="photo" [src]="photo" [alt]="alt()" loading="lazy" decoding="async" />
+  <img
+    class="photo"
+    loading="lazy"
+    decoding="async"
+    [alt]="alt()"
+    [attr.sizes]="srcset() ? sizes() : null"
+    [attr.srcset]="srcset()"
+    [src]="photo"
+  />
 } @else {
   <figure class="ph" role="img" [attr.aria-label]="'Espaço reservado: ' + label()">
     <span class="ph__corner ph__corner--tl"></span>

@@ -82,7 +82,7 @@ function addStructuredData(doc: Document): void {
     name: SITE.name,
     image: 'img/og-image.jpg',
     logo: 'img/logo-640.webp',
-    telephone: ['+55 11 97191-1519', '+55 11 91436-0628'],
+    telephone: SITE.phones.map((p) => `+55 ${p.display.replace(/[()]/g, '')}`),
     priceRange: '$$',
     currenciesAccepted: 'BRL',
     paymentAccepted: PAYMENT_METHODS.map((p) => p.label).join(', '),

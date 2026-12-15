@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { PHOTO_WIDTHS } from '../../data/photo-widths';
 import { Icon } from '../icon/icon';
 
 /**
@@ -25,6 +26,17 @@ export class PhotoPlaceholder {
   readonly hint = input<string>();
   readonly ratio = input('4 / 3');
   readonly src = input<string>();
+  /** Largura ocupada na tela (atributo sizes); ativa as versões menores da foto */
+  readonly sizes = input<string>();
+
+  protected readonly srcset = computed(() => {
+    const src = this.src();
+    const widths = src && this.sizes() ? PHOTO_WIDTHS[src] : undefined;
+    if (!src || !widths || widths.length < 2) return null;
+    return widths
+      .map((w, i) => `${i < widths.length - 1 ? src.replace(/\.webp$/, `-${w}.webp`) : src} ${w}w`)
+      .join(', ');
+  });
 
   /** Texto alternativo da foto, sem o prefixo "FOTO:" */
   protected readonly alt = computed(() => this.label().replace(/^FOTO[^:]*:\s*/i, ''));

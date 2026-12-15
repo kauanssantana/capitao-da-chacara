@@ -6,6 +6,19 @@ interface Point {
   width: number;
 }
 
+/** Desenha as marcas do aro num único path (do raio `inner` até 90) */
+function ticksPath(include: (i: number) => boolean, inner: number): string {
+  let d = '';
+  for (let i = 0; i < 72; i++) {
+    if (!include(i)) continue;
+    const a = (i * 5 * Math.PI) / 180;
+    const at = (radius: number) =>
+      `${(Math.sin(a) * radius).toFixed(2)} ${(-Math.cos(a) * radius).toFixed(2)}`;
+    d += `M${at(inner)}L${at(90)}`;
+  }
+  return d;
+}
+
 /**
  * Rosa dos ventos em estilo gravura (SVG).
  * A estrela fica no grupo .rose-star, para ser animada (GSAP) pelo componente pai.
@@ -20,17 +33,8 @@ interface Point {
       <circle class="line" r="96" />
       <circle class="line" r="90" />
       <circle class="line thin" r="62" />
-      @for (t of ticks; track t.angle) {
-        <line
-          class="tick"
-          [class.major]="t.major"
-          x1="0"
-          [attr.y1]="t.major ? -80 : -85"
-          x2="0"
-          y2="-90"
-          [attr.transform]="'rotate(' + t.angle + ')'"
-        />
-      }
+      <path class="tick" [attr.d]="minorTicks" />
+      <path class="tick major" [attr.d]="majorTicks" />
       @for (c of cardinals; track c.label) {
         <text class="label" [attr.x]="c.x" [attr.y]="c.y">{{ c.label }}</text>
       }
@@ -118,10 +122,9 @@ interface Point {
   `,
 })
 export class CompassRose {
-  protected readonly ticks = Array.from({ length: 72 }, (_, i) => ({
-    angle: i * 5,
-    major: i % 6 === 0,
-  }));
+  // 72 marcas, uma a cada 5°; a cada 30° uma maior
+  protected readonly minorTicks = ticksPath((i) => i % 6 !== 0, 85);
+  protected readonly majorTicks = ticksPath((i) => i % 6 === 0, 80);
 
   protected readonly cardinals = [
     { label: 'N', x: 0, y: -71 },

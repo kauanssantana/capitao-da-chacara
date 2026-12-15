@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  DOCUMENT,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Icon } from '../../shared/icon/icon';
 import { prefersReducedMotion } from '../../shared/gsap-loader';
 
@@ -16,7 +26,6 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
   host: {
     '[class.is-visible]': 'visible()',
     '[class.is-hoisting]': 'hoisting()',
-    '(window:scroll)': 'onScroll()',
   },
   template: `
     <button
@@ -29,12 +38,13 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
       <svg class="top__ring" viewBox="0 0 52 52" aria-hidden="true">
         <circle class="top__track" cx="26" cy="26" [attr.r]="radius" />
         <circle
+          #ring
           class="top__progress"
           cx="26"
           cy="26"
           [attr.r]="radius"
           [attr.stroke-dasharray]="circumference"
-          [attr.stroke-dashoffset]="circumference * (1 - progress())"
+          [attr.stroke-dashoffset]="circumference"
         />
       </svg>
       <span class="top__chain" aria-hidden="true"></span>
@@ -49,16 +59,35 @@ export class BackToTop {
   protected readonly circumference = CIRCUMFERENCE;
   protected readonly visible = signal(false);
   protected readonly hoisting = signal(false);
-  protected readonly progress = signal(0);
 
   private readonly document = inject(DOCUMENT);
+  private readonly ring = viewChild.required<ElementRef<SVGCircleElement>>('ring');
 
-  protected onScroll(): void {
-    const win = this.document.defaultView;
-    if (!win) return;
-    const max = this.document.documentElement.scrollHeight - win.innerHeight;
-    this.visible.set(win.scrollY > win.innerHeight * 0.8);
-    this.progress.set(max > 0 ? Math.min(win.scrollY / max, 1) : 0);
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+
+    // No máximo uma atualização por quadro, direto no SVG (sem acionar o Angular a cada rolagem)
+    afterNextRender(() => {
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const max = this.document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+        this.visible.set(window.scrollY > window.innerHeight * 0.8);
+        this.ring().nativeElement.setAttribute(
+          'stroke-dashoffset',
+          String(CIRCUMFERENCE * (1 - progress)),
+        );
+      };
+      const onScroll = () => (frame ||= requestAnimationFrame(update));
+
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', onScroll);
+        cancelAnimationFrame(frame);
+      });
+    });
   }
 
   protected toTop(): void {

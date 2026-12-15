@@ -35,6 +35,8 @@ import { Icon } from '../../shared/icon/icon';
       align-items: center;
       gap: var(--space-3);
       text-decoration: none;
+      /* só o botão redondo recebe o toque; a etiqueta invisível ao lado não */
+      pointer-events: none;
     }
 
     .wa__label {
@@ -63,6 +65,7 @@ import { Icon } from '../../shared/icon/icon';
     }
 
     .wa__btn {
+      pointer-events: auto;
       position: relative;
       display: grid;
       place-items: center;

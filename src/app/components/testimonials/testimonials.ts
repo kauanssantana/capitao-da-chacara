@@ -10,6 +10,7 @@ import {
 import { ratingCountLabel, SITE, TESTIMONIALS } from '../../data/site.data';
 import { Icon } from '../../shared/icon/icon';
 import { prefersReducedMotion } from '../../shared/gsap-loader';
+import { whenNear } from '../../shared/lazy';
 import { Reveal } from '../../shared/reveal.directive';
 import { SectionTitle } from '../../shared/section-title/section-title';
 
@@ -36,13 +37,13 @@ export class Testimonials {
   constructor() {
     const destroyRef = inject(DestroyRef);
 
-    // Swiper carregado sob demanda, só no navegador
+    // Swiper carregado sob demanda, quando a seção está chegando na tela
     afterNextRender(async () => {
-      const [{ default: Swiper }, { A11y, Autoplay, Keyboard, Navigation, Pagination }] =
-        await Promise.all([import('swiper'), import('swiper/modules')]);
+      await whenNear(this.swiperEl().nativeElement);
+      const { Swiper } = await import('../../shared/swiper-loader');
+      if (destroyRef.destroyed) return;
 
       const swiper = new Swiper(this.swiperEl().nativeElement, {
-        modules: [A11y, Autoplay, Keyboard, Navigation, Pagination],
         slidesPerView: 1,
         spaceBetween: 20,
         rewind: true,

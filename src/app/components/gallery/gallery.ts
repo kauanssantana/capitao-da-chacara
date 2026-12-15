@@ -8,6 +8,17 @@ import { SectionTitle } from '../../shared/section-title/section-title';
 
 type Tab = GalleryItem['category'];
 
+/**
+ * Largura que a foto ocupa em cada tamanho do grid (já contando o corte do object-fit),
+ * para o navegador escolher o arquivo mais leve. Acompanha as alturas de gallery.scss.
+ */
+const SIZES = {
+  normal: '(min-width: 1024px) 340px, (min-width: 768px) 310px, max(50vw, 240px)',
+  tall: '(min-width: 1024px) 430px, (min-width: 768px) 390px, max(50vw, 320px)',
+  wide: '(min-width: 768px) 630px, 100vw',
+  large: '(min-width: 768px) 630px, 100vw',
+};
+
 @Component({
   selector: 'app-gallery',
   imports: [Icon, PhotoPlaceholder, Reveal, SectionTitle],
@@ -17,6 +28,7 @@ type Tab = GalleryItem['category'];
 })
 export class Gallery {
   protected readonly site = SITE;
+  protected readonly sizes = SIZES;
   protected readonly tabs: { id: Tab; label: string }[] = [
     { id: 'casa', label: 'A Casa' },
     { id: 'trabalho', label: 'Trabalhos' },

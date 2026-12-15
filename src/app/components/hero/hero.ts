@@ -10,11 +10,12 @@ import {
 import { ratingCountLabel, SITE } from '../../data/site.data';
 import { Icon } from '../../shared/icon/icon';
 import { HelmWheel } from '../../shared/illustrations/helm-wheel';
+import { PauseOffscreen } from '../../shared/pause-offscreen.directive';
 import { loadGsap, prefersReducedMotion } from '../../shared/gsap-loader';
 
 @Component({
   selector: 'app-hero',
-  imports: [Icon, HelmWheel],
+  imports: [Icon, HelmWheel, PauseOffscreen],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
@@ -38,6 +39,7 @@ export class Hero {
     afterNextRender(async () => {
       if (prefersReducedMotion()) return;
       const { gsap } = await loadGsap();
+      if (destroyRef.destroyed) return;
       const ctx = gsap.context(() => {
         const trigger = {
           trigger: this.section().nativeElement,

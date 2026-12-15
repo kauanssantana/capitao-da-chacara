@@ -27,24 +27,24 @@
       <span class="tabs__ink" [class.is-right]="tab() === 'trabalho'" aria-hidden="true"></span>
     </div>
 
-    <ul
-      id="galeria-painel"
-      class="grid"
-      role="tabpanel"
-      [attr.aria-labelledby]="'tab-' + tab()"
-      appReveal
-    >
-      @for (item of items(); track item.label; let i = $index) {
-        <li [class]="'grid__item grid__item--' + (item.size ?? 'normal')" [style.--i]="i % preview">
-          <app-photo-placeholder
-            [label]="item.label"
-            [hint]="item.hint"
-            [src]="item.src"
-            ratio=""
-          />
-        </li>
-      }
-    </ul>
+    <div id="galeria-painel" role="tabpanel" [attr.aria-labelledby]="'tab-' + tab()" appReveal>
+      <ul class="grid">
+        @for (item of items(); track item.label; let i = $index) {
+          <li
+            [class]="'grid__item grid__item--' + (item.size ?? 'normal')"
+            [style.--i]="i % preview"
+          >
+            <app-photo-placeholder
+              [label]="item.label"
+              [hint]="item.hint"
+              [src]="item.src"
+              [sizes]="sizes[item.size ?? 'normal']"
+              ratio=""
+            />
+          </li>
+        }
+      </ul>
+    </div>
 
     @if (hidden() > 0) {
       <div class="gallery__expand">

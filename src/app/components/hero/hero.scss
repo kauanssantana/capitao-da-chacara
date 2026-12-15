@@ -322,6 +322,10 @@
   --shift: -480px;
 }
 
+.hero.is-offscreen :is(.wave, .hero__scroll-line::after) {
+  animation-play-state: paused;
+}
+
 @keyframes tide {
   to {
     transform: translateX(var(--shift));

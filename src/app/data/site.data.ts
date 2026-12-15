@@ -274,7 +274,7 @@ export const GALLERY: GalleryItem[] = [
     src: 'img/galeria/barba-alinhada.webp',
   },
   {
-    label: 'FOTO DE TRABALHO: degradê navalhado',
+    label: 'FOTO DE TRABALHO: degradê alto com textura no topo',
     category: 'trabalho',
     size: 'wide',
     src: 'img/galeria/degrade-navalhado.webp',
@@ -302,13 +302,13 @@ export const GALLERY: GalleryItem[] = [
     src: 'img/galeria/nuca-degrade-texturizado.webp',
   },
   {
-    label: 'FOTO DE TRABALHO: cliente pronto para zarpar',
+    label: 'FOTO DE TRABALHO: corte baixo com barba rente',
     category: 'trabalho',
     size: 'tall',
     src: 'img/galeria/cliente-satisfeito.webp',
   },
   {
-    label: 'FOTO DE TRABALHO: corte na tesoura',
+    label: 'FOTO DE TRABALHO: finalização com escova e secador',
     category: 'trabalho',
     src: 'img/galeria/corte-na-tesoura.webp',
   },
@@ -342,7 +342,7 @@ export const GALLERY: GalleryItem[] = [
     src: 'img/galeria/corte-classico.webp',
   },
   {
-    label: 'FOTO DE TRABALHO: barba na máquina',
+    label: 'FOTO DE TRABALHO: barba sendo alinhada na cadeira',
     category: 'trabalho',
     size: 'wide',
     src: 'img/galeria/barba-na-maquina.webp',
@@ -412,7 +412,7 @@ export const PRICE_LIST: PriceGroup[] = [
       { name: 'Corte', price: 70, duration: 30 },
       { name: 'Corte infantil', price: 60, duration: 30 },
       { name: 'Acabamento (pezinho)', price: 25, duration: 30 },
-      { name: 'Corte ou barba assinatura', detail: 'Plano mensal', price: null, duration: 30 },
+      { name: 'Corte ou barba assinatura', price: null, duration: 30 },
     ],
   },
   {

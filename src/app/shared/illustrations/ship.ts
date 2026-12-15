@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { PauseOffscreen } from '../pause-offscreen.directive';
 
 type Pt = readonly [number, number];
 
@@ -30,6 +31,7 @@ const KEEL: [Pt, Pt, Pt] = [
 /** Navio de três mastros em traço de gravura (SVG). Balança suavemente se `sway` = true. */
 @Component({
   selector: 'app-ship',
+  hostDirectives: [PauseOffscreen],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'aria-hidden': 'true', '[class.sway]': 'sway()' },
   template: `
@@ -130,6 +132,9 @@ const KEEL: [Pt, Pt, Pt] = [
     }
     :host(.sway) .boat {
       animation: sway 7s var(--ease-sea) infinite alternate;
+    }
+    :host(.is-offscreen) .boat {
+      animation-play-state: paused;
     }
     @keyframes sway {
       from {
