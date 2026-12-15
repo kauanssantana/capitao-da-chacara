@@ -119,10 +119,11 @@ export const SERVICES: Service[] = [
     description:
       'Degradê alinhado, tesoura ou máquina, desenhado sob medida para o seu rosto. Você diz o rumo, a gente traça a rota, e o seu visual sai no padrão Capitão.',
     features: [
+      'Corte adulto e infantil',
       'Consultoria de visagismo',
-      'Degradê e acabamento na navalha',
-      'Finalização com dica de produto',
+      'Acabamento (pezinho) e assinatura',
     ],
+    prices: 'cortes',
   },
   {
     route: 'Rota 02',
@@ -130,8 +131,9 @@ export const SERVICES: Service[] = [
     icon: 'razor',
     tagline: 'Barba no comando, sem deriva',
     description:
-      'Desenho, alinhamento e contorno na navalha com toalha quente. Volume certo, linhas limpas e nenhuma falha à vista. Do jeito que todo Capitão merece.',
-    features: ['Toalha quente', 'Contorno na navalha', 'Hidratação com óleos e balm'],
+      'Desenho, alinhamento e contorno feitos com calma. Volume certo, linhas limpas e, se precisar, cor ou pigmentação para fechar as falhas.',
+    features: ['Barba completa', 'Coloração de barba', 'Pigmentação de barba'],
+    prices: 'barba',
   },
   {
     route: 'Rota 03',
@@ -140,7 +142,42 @@ export const SERVICES: Service[] = [
     tagline: 'O ritual completo',
     description:
       'Toalha quente, massagem e o cuidado da barba feito sem pressa. É a pausa da semana para quem vive segurando o leme: você desacelera e sai pronto para qualquer mar.',
-    features: ['Toalha quente', 'Massagem relaxante', 'Cuidado completo da barba'],
+    features: ['Toalha quente', 'Massagem relaxante', 'Também em combo com o corte'],
+    prices: 'barba',
+  },
+  {
+    route: 'Rota 04',
+    name: 'Combos',
+    icon: 'helm',
+    tagline: 'A viagem completa',
+    description:
+      'Corte e barba, corte e barboterapia ou a Experiência do Capitão, com sobrancelha e bebida inclusas. Um só embarque para sair renovado.',
+    features: ['Corte + barba', 'Experiência do Capitão', 'Combo Full Estética'],
+    prices: 'combos',
+  },
+  {
+    route: 'Rota 05',
+    name: 'Química e tratamentos',
+    icon: 'droplet',
+    tagline: 'Cor, textura e cuidado',
+    description:
+      'Luzes, platinado, camuflagem de fios brancos, selagem e relaxamento, além de hidratação e botox para manter o cabelo saudável entre um corte e outro.',
+    features: [
+      'Luzes, reflexos e platinado',
+      'Camuflagem de fios brancos',
+      'Selagem, relaxamento e hidratação',
+    ],
+    prices: 'quimica',
+  },
+  {
+    route: 'Rota 06',
+    name: 'Estética',
+    icon: 'sparkle',
+    tagline: 'O acabamento do rosto',
+    description:
+      'Limpeza de pele, limpeza de sobrancelha (também na pinça) e depilação de nariz e orelha com cera. Os detalhes que fecham o visual.',
+    features: ['Limpeza de pele', 'Limpeza de sobrancelha', 'Depilação de nariz e orelha'],
+    prices: 'estetica',
   },
 ];
 
@@ -368,6 +405,7 @@ export const ON_BOARD: { label: string; icon: IconName }[] = [
 // Mesmos valores do agendamento online (AppBarber). Ao mudar um preço lá, atualize aqui.
 export const PRICE_LIST: PriceGroup[] = [
   {
+    id: 'cortes',
     title: 'Cortes',
     icon: 'scissors',
     items: [
@@ -378,6 +416,7 @@ export const PRICE_LIST: PriceGroup[] = [
     ],
   },
   {
+    id: 'barba',
     title: 'Barba',
     icon: 'razor',
     items: [
@@ -388,6 +427,7 @@ export const PRICE_LIST: PriceGroup[] = [
     ],
   },
   {
+    id: 'combos',
     title: 'Combos',
     icon: 'helm',
     items: [
@@ -407,6 +447,7 @@ export const PRICE_LIST: PriceGroup[] = [
     ],
   },
   {
+    id: 'quimica',
     title: 'Química e tratamentos',
     icon: 'steam',
     items: [
@@ -420,6 +461,7 @@ export const PRICE_LIST: PriceGroup[] = [
     ],
   },
   {
+    id: 'estetica',
     title: 'Estética',
     icon: 'star',
     items: [

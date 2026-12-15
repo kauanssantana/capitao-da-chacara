@@ -135,6 +135,7 @@
   margin-bottom: var(--space-5);
   padding: var(--space-5);
   break-inside: avoid;
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
   color: var(--navy-900);
   background: radial-gradient(ellipse at 50% 0%, var(--sand-50), transparent 70%), var(--sand-100);
   border-radius: var(--radius);
@@ -225,7 +226,7 @@
 }
 
 .pricing__note {
-  margin: 0 auto var(--space-7);
+  margin: var(--space-7) auto;
   max-width: 60ch;
   font-size: var(--fs-sm);
   text-align: center;

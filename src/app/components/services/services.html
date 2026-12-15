@@ -2,7 +2,7 @@
   <div class="container">
     <app-section-title eyebrow="Rotas de bordo" titleId="servicos-titulo" icon="route">
       Nossos <em>serviços</em>
-      <p lead>Três rotas, um mesmo destino: você saindo daqui no comando do próprio estilo.</p>
+      <p lead>Seis rotas, um mesmo destino: você saindo daqui no comando do próprio estilo.</p>
     </app-section-title>
 
     <ul class="services__grid">
@@ -27,8 +27,8 @@
               }
             </ul>
 
-            <a class="card__cta" [href]="bookingUrl" target="_blank" rel="noopener">
-              Embarcar nesta rota <app-icon name="arrow-right" />
+            <a class="card__cta" [href]="'#precos-' + s.prices">
+              Ver valores <app-icon name="arrow-right" />
               <span class="visually-hidden">: {{ s.name }}</span>
             </a>
           </article>

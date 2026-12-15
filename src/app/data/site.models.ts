@@ -15,6 +15,8 @@ export interface Service {
   tagline: string;
   description: string;
   features: string[];
+  /** id do grupo na tabela de preços (PriceGroup.id) para o link "Ver valores" */
+  prices: string;
 }
 
 export interface OpeningHours {
@@ -65,6 +67,8 @@ export interface PriceItem {
 }
 
 export interface PriceGroup {
+  /** Usado na âncora #precos-<id> */
+  id: string;
   title: string;
   icon: IconName;
   items: PriceItem[];
