@@ -1,0 +1,41 @@
+<section id="equipe" class="section team" aria-labelledby="equipe-titulo">
+  <div class="container">
+    <app-section-title eyebrow="Quem está a bordo" titleId="equipe-titulo" icon="users">
+      Nossa <em>tripulação</em>
+      <p lead>Os profissionais que cuidam do seu visual na Capitão.</p>
+    </app-section-title>
+
+    <ul class="crew">
+      @for (m of team; track m.name; let i = $index) {
+        <li class="member" appReveal [revealDelay]="i * 90">
+          <span class="member__medal">
+            @if (m.photo) {
+              <img [src]="m.photo" [alt]="m.name" loading="lazy" decoding="async" />
+            } @else {
+              <span aria-hidden="true">{{ m.name.charAt(0) }}</span>
+            }
+          </span>
+          <div class="member__body">
+            <h3 class="member__name">{{ m.name }}</h3>
+            <p class="member__role"><app-icon name="scissors" /> {{ m.role }}</p>
+            @if (m.quote) {
+              <blockquote class="member__quote">
+                <p>“{{ m.quote }}”</p>
+                @if (m.author) {
+                  <footer>{{ m.author }}, no Google</footer>
+                }
+              </blockquote>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+
+    <div class="team__cta" appReveal>
+      <p>Já tem o seu preferido? Escolha o profissional na hora de agendar.</p>
+      <a class="btn btn--gold" [href]="bookingUrl" target="_blank" rel="noopener">
+        <app-icon name="calendar" /> Agendar com a equipe
+      </a>
+    </div>
+  </div>
+</section>

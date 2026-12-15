@@ -4,7 +4,7 @@
 
   position: fixed;
   right: calc(var(--edge) + 4px);
-  bottom: calc(var(--edge) + 60px + 16px);
+  bottom: calc(var(--edge) + 60px + 16px + var(--dock));
   z-index: 39;
   opacity: 0;
   visibility: hidden;
@@ -12,6 +12,7 @@
   transition:
     opacity var(--dur) var(--ease-out),
     transform var(--dur-slow) var(--ease-out),
+    bottom var(--dur) var(--ease-out),
     visibility 0s linear var(--dur);
 }
 
@@ -22,6 +23,7 @@
   transition:
     opacity var(--dur) var(--ease-out),
     transform var(--dur-slow) var(--ease-out),
+    bottom var(--dur) var(--ease-out),
     visibility 0s;
 }
 

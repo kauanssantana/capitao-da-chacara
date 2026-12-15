@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
+import { BookBar } from './components/book-bar/book-bar';
+import { Faq } from './components/faq/faq';
 import { Footer } from './components/footer/footer';
 import { Gallery } from './components/gallery/gallery';
 import { Header } from './components/header/header';
@@ -9,6 +11,7 @@ import { Mission } from './components/mission/mission';
 import { Origin } from './components/origin/origin';
 import { Pricing } from './components/pricing/pricing';
 import { Services } from './components/services/services';
+import { Team } from './components/team/team';
 import { Testimonials } from './components/testimonials/testimonials';
 import { WhatsappFloat } from './components/whatsapp-float/whatsapp-float';
 import { BackToTop } from './components/back-to-top/back-to-top';
@@ -26,11 +29,14 @@ import { RopeDivider } from './shared/rope-divider/rope-divider';
     Services,
     Gallery,
     Highlights,
+    Team,
     Testimonials,
+    Faq,
     LocationSection,
     Footer,
     WhatsappFloat,
     BackToTop,
+    BookBar,
     RopeDivider,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,14 +58,19 @@ import { RopeDivider } from './shared/rope-divider/rope-divider';
       <app-rope-divider ornament="helm" />
       <app-highlights />
       <app-rope-divider ornament="compass" />
-      <app-testimonials />
+      <app-team />
       <app-rope-divider ornament="anchor" />
+      <app-testimonials />
+      <app-rope-divider ornament="helm" />
+      <app-faq />
+      <app-rope-divider ornament="compass" />
       <app-location />
     </main>
 
     <app-footer />
     <app-back-to-top />
     <app-whatsapp-float />
+    <app-book-bar />
   `,
 })
 export class App {

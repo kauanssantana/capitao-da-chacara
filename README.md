@@ -29,6 +29,9 @@ qualquer hospedagem de site estático (Netlify, Vercel, Hostinger, GitHub Pages�
 | Horários | `src/app/data/site.data.ts` → `OPENING_HOURS` |
 | Galeria (fotos) | `src/app/data/site.data.ts` → `GALLERY` |
 | Diferenciais e itens "a bordo" | `src/app/data/site.data.ts` → `HIGHLIGHTS`, `ON_BOARD` |
+| Equipe (nomes, frases, retratos) | `src/app/data/site.data.ts` → `TEAM` |
+| Perguntas frequentes | `src/app/data/site.data.ts` → `FAQ` |
+| Link de todos os botões de agendar | `src/app/data/site.data.ts` → `SITE.bookingUrl` |
 | Depoimentos | `src/app/data/site.data.ts` → `TESTIMONIALS` |
 | Cores, fontes, espaçamentos | `src/styles/_tokens.scss` |
 | Título e descrição para o Google / WhatsApp | `src/index.html` |
@@ -53,7 +56,7 @@ Enquanto não houver `src`, o bloco tracejado dourado continua aparecendo com a 
 src/
 ├─ app/
 │  ├─ components/   ← uma pasta por seção (header, hero, origin, mission, services,
-│  │                   pricing, gallery, highlights, testimonials, location, footer, whatsapp-float)
+│  │                   pricing, gallery, highlights, team, testimonials, faq, location, footer, whatsapp-float, book-bar)
 │  ├─ shared/       ← peças reutilizáveis: ícones, bloco de foto, divisor de corda,
 │  │                   título de seção, ilustrações (leme, bússola, navio), animações
 │  └─ data/         ← textos e informações editáveis

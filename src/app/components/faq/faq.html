@@ -1,0 +1,32 @@
+<section id="duvidas" class="section faq" aria-labelledby="duvidas-titulo">
+  <div class="container">
+    <app-section-title
+      eyebrow="Carta de navegação"
+      titleId="duvidas-titulo"
+      icon="compass"
+      tone="dark"
+    >
+      Perguntas <em>frequentes</em>
+      <p lead>O que a tripulação mais precisa saber antes de embarcar.</p>
+    </app-section-title>
+
+    <div class="faq__list">
+      @for (item of faq; track item.question; let first = $first) {
+        <details class="qa" name="faq" [attr.open]="first ? '' : null" appReveal>
+          <summary class="qa__question">
+            <h3>{{ item.question }}</h3>
+            <span class="qa__sign" aria-hidden="true"></span>
+          </summary>
+          <p class="qa__answer">{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+
+    <p class="faq__more" appReveal>
+      Ficou alguma dúvida?
+      <a [href]="whatsapp" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" /> Pergunte ao Capitão
+      </a>
+    </p>
+  </div>
+</section>

@@ -26,8 +26,9 @@ import { Icon } from '../../shared/icon/icon';
     :host {
       position: fixed;
       right: clamp(1rem, 3vw, 1.75rem);
-      bottom: clamp(1rem, 3vw, 1.75rem);
+      bottom: calc(clamp(1rem, 3vw, 1.75rem) + var(--dock));
       z-index: 40;
+      transition: bottom var(--dur) var(--ease-out);
     }
 
     .wa {

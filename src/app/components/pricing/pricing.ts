@@ -25,7 +25,7 @@ export class Pricing {
   protected readonly featured = FEATURED_SERVICE;
   protected readonly payments = PAYMENT_METHODS;
   protected readonly perks = PERKS;
-  protected readonly bookingUrl = SITE.appBarberUrl;
+  protected readonly bookingUrl = SITE.bookingUrl;
   protected readonly whatsapp = whatsappUrl(
     'Olá, Capitão! Vi a tabela de preços no site e quero agendar um horário.',
   );

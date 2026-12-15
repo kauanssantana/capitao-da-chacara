@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NAV_ITEMS, OPENING_HOURS, SITE, whatsappUrl } from '../../data/site.data';
+import { FOOTER_NAV_ITEMS, OPENING_HOURS, SITE, whatsappUrl } from '../../data/site.data';
 import { Icon } from '../../shared/icon/icon';
 import { Ship } from '../../shared/illustrations/ship';
 import { RopeDivider } from '../../shared/rope-divider/rope-divider';
@@ -13,7 +13,7 @@ import { RopeDivider } from '../../shared/rope-divider/rope-divider';
 })
 export class Footer {
   protected readonly site = SITE;
-  protected readonly nav = NAV_ITEMS;
+  protected readonly nav = FOOTER_NAV_ITEMS;
   protected readonly whatsapp = whatsappUrl();
   protected readonly phones = SITE.phones.map((p) => ({
     ...p,

@@ -16,6 +16,20 @@ html {
   }
 }
 
+// Barra "Agendar" do celular: altura dela e quanto os botões flutuantes sobem quando aparece
+:root {
+  --book-bar-h: 0px;
+  --dock: 0px;
+
+  @include bp.down(md) {
+    --book-bar-h: 68px;
+
+    &.has-book-bar {
+      --dock: var(--book-bar-h);
+    }
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;

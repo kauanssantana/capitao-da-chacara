@@ -5,12 +5,14 @@
 
 import type { IconName } from '../shared/icon/icon';
 import type {
+  FaqItem,
   GalleryItem,
   Highlight,
   NavItem,
   OpeningHours,
   PriceGroup,
   Service,
+  TeamMember,
   Testimonial,
 } from './site.models';
 
@@ -21,10 +23,8 @@ export const SITE = {
   /** Ano de fundação usado em "Desde 2023". Confirme antes de publicar. */
   foundedYear: 2023,
 
-  bookingUrl: 'https://beacons.ai/capitaodachacara',
-
-  /** Agendamento online (AppBarber): serviços, profissionais e horários livres */
-  appBarberUrl: 'https://sites.appbarber.com.br/barbeariacapitao',
+  /** Agendamento online (AppBarber), usado por todos os botões de agendar */
+  bookingUrl: 'https://sites.appbarber.com.br/barbeariacapitao',
 
   /** Estacionamento conveniado */
   parking: {
@@ -107,6 +107,14 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Preços', nautical: 'Tabela de bordo', target: 'precos' },
   { label: 'Galeria', nautical: 'Diário de bordo', target: 'galeria' },
   { label: 'Contato', nautical: 'Porto de chegada', target: 'contato' },
+];
+
+/** O rodapé também leva às seções que não cabem no menu do topo */
+export const FOOTER_NAV_ITEMS: NavItem[] = [
+  ...NAV_ITEMS.slice(0, -1),
+  { label: 'Equipe', nautical: 'Tripulação', target: 'equipe' },
+  { label: 'Dúvidas', nautical: 'Carta de navegação', target: 'duvidas' },
+  ...NAV_ITEMS.slice(-1),
 ];
 
 // ---------- Serviços ----------
@@ -276,7 +284,6 @@ export const GALLERY: GalleryItem[] = [
   {
     label: 'FOTO DE TRABALHO: degradê alto com textura no topo',
     category: 'trabalho',
-    size: 'wide',
     src: 'img/galeria/degrade-navalhado.webp',
   },
   {
@@ -515,40 +522,101 @@ export const PAYMENT_METHODS: { label: string; icon: IconName }[] = [
   { label: 'PIX', icon: 'pix' },
 ];
 
+// ---------- Equipe ----------
+// Mesmos profissionais do agendamento online (AppBarber).
+// Para mostrar o retrato, salve a foto em public/img/equipe/ e preencha "photo"
+// (ex.: photo: 'img/equipe/joao.webp'). Sem foto aparece a inicial do nome.
+// "quote" e "author" são opcionais: um trecho de avaliação do Google que cite o profissional.
+export const TEAM: TeamMember[] = [
+  { name: 'Diógenes', role: 'Barbeiro' },
+  { name: 'João', role: 'Barbeiro', photo: 'img/equipe/joao.jpg' },
+  { name: 'Paulo', role: 'Barbeiro', photo: 'img/equipe/paulo.jpg' },
+];
+
 // ---------- Depoimentos ----------
 // Avaliações reais publicadas no Google (texto original, com pequenos ajustes de digitação).
 // Nome exibido como primeiro nome + inicial do sobrenome.
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: 'Rodrigo F.',
-    text: 'Tive atendimento do Aldo que, mesmo sendo a primeira vez, entendeu perfeitamente o que eu queria e deu boas dicas para cuidar do meu cabelo. Boa resenha e excelente corte! Recomendo!',
+    name: 'Roberto',
+    text: 'Experiência excelente! A Barbearia Capitão da Chácara é diferenciada! Atendimento de primeira, ambiente agradável e profissionais muito capacitados. O corte ficou impecável e dá para perceber o cuidado em cada detalhe. Recomendo muito!',
   },
   {
-    name: 'Eric V.',
-    text: 'Primeira vez que fui. Local, atendimento e corte excelentes. O profissional Renê soube alinhar cabelo e barba com o rosto. Em suma, ficou perfeito. Sem dúvida retorno.',
+    name: 'Jefferson A.',
+    text: 'Ambiente agradável e atendimento de excelência! Profissionais atenciosos e recepção impecável! Experiência incrível do início ao fim!',
   },
   {
     name: 'Micheli O.',
     text: 'O espaço é limpo, organizado, tem uma boa música e um clima agradável. O valor cobrado é justo pela qualidade do serviço e estrutura oferecida. Gostei bastante e super indico.',
   },
   {
-    name: 'Di D.',
-    text: 'Experiência surreal aqui na região! O trampo do Raphael foi espetacular, fez um trabalho detalhado e com muita atenção! Com certeza minha nova barbearia de confiança!',
-  },
-  {
     name: 'Anderson V.',
     text: 'Local que faz você se sentir em casa. Me sinto um amigo do pessoal e não um simples cliente.',
+  },
+  {
+    name: 'Guilherme F.',
+    text: 'Ambiente organizado e descontraído, profissionais muito atenciosos e prestativos. Corte de excelente qualidade!',
+  },
+  {
+    name: 'Nikolas S.',
+    text: 'Excelente, cortou o cabelo do meu filho perfeitamente.',
   },
   {
     name: 'Omar S.',
     text: 'Atendimento ótimo, com hora marcada sem atraso, ambiente limpo, bem iluminado e bem localizado, estacionamento e aquele cafezinho no final.',
   },
+];
+
+// ---------- Perguntas frequentes ----------
+// Horários, preços e formas de pagamento vêm das listas acima: mudou lá, muda aqui.
+const list = new Intl.ListFormat('pt-BR', { type: 'conjunction' });
+
+function priceOf(name: string): string {
+  const item = PRICE_LIST.flatMap((g) => g.items).find((i) => i.name === name);
+  if (!item) throw new Error(`"${name}" não está em PRICE_LIST`);
+  return `${formatPrice(item.price)} (${item.duration} min)`;
+}
+
+const hoursText = OPENING_HOURS.map((h) =>
+  h.open
+    ? `${h.label.toLowerCase()}, das ${h.open} às ${h.close}`
+    : `${h.label.toLowerCase()}, fechado`,
+).join('; ');
+
+export const FAQ: FaqItem[] = [
   {
-    name: 'Anibal S.',
-    text: 'Funcionário Rômulo, super atencioso, excelente serviço: limpeza de pele, corte de barba, corte de cabelo. Super recomendo passar para conhecer o serviço da barbearia. Obrigado pelo atendimento de todos. Irei voltar.',
+    question: 'Preciso marcar horário?',
+    answer:
+      'Trabalhamos com hora marcada, para a cadeira estar pronta quando você chegar. Se quiser vir no mesmo dia, veja os horários livres no agendamento online ou chame no WhatsApp.',
   },
   {
-    name: 'Senna V.',
-    text: 'Sensacional! Cortei com o Fábio, deixou meu corte exatamente como eu queria, trabalho excepcional. Parabéns a todos da barbearia, pessoal muito educado!',
+    question: 'Como faço para agendar?',
+    answer:
+      'Toque em qualquer botão "Agendar" do site. Você vai para o AppBarber, onde escolhe o serviço, o profissional, o dia e o horário. Se preferir, marque pelo WhatsApp.',
+  },
+  {
+    question: 'Quais são os dias e horários de funcionamento?',
+    answer: `Atendemos nestes horários: ${hoursText}.`,
+  },
+  {
+    question: 'Quanto custa e quanto tempo leva?',
+    answer: `O corte sai por ${priceOf('Corte')}, a barba por ${priceOf('Barba')} e os dois juntos por ${priceOf('Corte e barba')}. A lista completa está na seção de preços.`,
+  },
+  {
+    question: 'Quais formas de pagamento vocês aceitam?',
+    answer: `Aceitamos ${list.format(PAYMENT_METHODS.map((p) => (p.label === 'PIX' ? p.label : p.label.toLowerCase())))}.`,
+  },
+  {
+    question: 'Tem estacionamento?',
+    answer: `Temos convênio com o ${SITE.parking.name}, na ${SITE.parking.address}, ${SITE.parking.note}. Pergunte as condições do convênio ao chegar.`,
+  },
+  {
+    question: 'Vocês atendem crianças?',
+    answer: `Sim, os pequenos tripulantes são bem-vindos. O corte infantil sai por ${priceOf('Corte infantil')}.`,
+  },
+  {
+    question: 'Como funcionam a bebida de cortesia e o corte grátis?',
+    answer:
+      'A primeira bebida é por conta da casa. E, a cada 2 indicações, você ganha um corte. Pergunte como registrar as suas indicações ao agendar.',
   },
 ];

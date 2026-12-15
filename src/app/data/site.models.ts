@@ -73,3 +73,18 @@ export interface PriceGroup {
   icon: IconName;
   items: PriceItem[];
 }
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  /** Opcional: trecho de uma avaliação do Google que cita o profissional */
+  quote?: string;
+  author?: string;
+  /** Retrato opcional (ex.: 'img/equipe/joao.jpg'); sem ele aparece a inicial do nome */
+  photo?: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
